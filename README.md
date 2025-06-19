@@ -1,4 +1,5 @@
 # GSFleet UI
+
 A Vue component library for GSFleet design system. (Name to be decided later)
 
 This template should help get you started developing with Vue 3 in Vite.
