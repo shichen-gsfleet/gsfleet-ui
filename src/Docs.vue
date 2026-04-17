@@ -1,10 +1,5 @@
 <script setup>
-import { ref } from 'vue'
-import ButtonsDoc from './docs/ButtonsDoc.vue'
-import ColorsDoc from './docs/ColorsDoc.vue'
-
-const page = ref('colors')
-
+import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
@@ -26,32 +21,33 @@ const page = ref('colors')
       <aside class="ds-sidebar">
         <div class="ds-sidebar__group">
           <p class="ds-sidebar__group-label">Foundations</p>
-          <button @click="page = 'colors'" :class="['ds-sidebar__item', { active: page === 'colors' }]">
+          <RouterLink to="/colors" :class="['ds-sidebar__item']" active-class="active">
             Colors
-          </button>
-          <button @click="page = 'icons'" :class="['ds-sidebar__item', { active: page === 'icons' }]">
+          </RouterLink>
+          <RouterLink to="/icons" :class="['ds-sidebar__item']" active-class="active">
             Icons
-          </button>
+          </RouterLink>
         </div>
 
         <div class="ds-sidebar__group">
           <p class="ds-sidebar__group-label">Components</p>
-          <button @click="page = 'buttons'" :class="['ds-sidebar__item', { active: page === 'buttons' }]">
+          <RouterLink to="/buttons" :class="['ds-sidebar__item']" active-class="active">
             Button
-          </button>
+          </RouterLink>
         </div>
       </aside>
 
       <div class="ds-content">
-        <ButtonsDoc v-if="page === 'buttons'" />
-        <ColorsDoc v-if="page === 'colors'" />
+        <main class="ds-main">
+          <RouterView />
+        </main>
       </div>
 
     </div>
   </div>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss">
 /* ── Shell ────────────────────────────────────────────────────── */
 .ds-app {
   display: flex;
@@ -152,6 +148,7 @@ const page = ref('colors')
   border: none;
   cursor: pointer;
   text-align: left;
+  text-decoration: none;
   font-family: 'Roboto', sans-serif;
   transition: background 100ms, color 100ms;
   position: relative;
@@ -192,6 +189,21 @@ const page = ref('colors')
   min-width: 0;
   background: $gs-color-grey-05;
   overflow-y: auto;
+}
+
+.ds-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.ds-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 /* ── Responsive ───────────────────────────────────────────────── */

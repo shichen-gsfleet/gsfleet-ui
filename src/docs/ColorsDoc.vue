@@ -67,116 +67,98 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="ds-main">
 
-    <!-- Title -->
-    <section class="ds-section">
-      <h1 class="ds-h1">Colors</h1>
-      <p class="ds-lead">7 families · 10–12 stops · sourced from <b><code>variables.scss</code></b>.</p>
-    </section>
+  <!-- Title -->
+  <section class="ds-section">
+    <h1 class="ds-h1">Colors</h1>
+    <p class="ds-lead">7 families · 10–12 stops · sourced from <b><code>variables.scss</code></b>.</p>
+  </section>
 
-    <!-- Primary Colors -->
-    <section class="ds-section">
-      <h2 class="ds-h2">Primary Colors</h2>
-      <p class="ds-body">Core brand colors. The foundation for interactive elements, backgrounds, and typography.</p>
-      <div class="primary-grid">
-        <div class="primary-swatch" :style="{ background: 'var(--gs-color-grey-90)' }">
-          <span class="ps-label" style="color:#ffffff">Shade 90</span>
-          <span class="ps-hex" style="color:rgba(255,255,255,0.75)">{{ resolveColor('--gs-color-grey-90') }}</span>
-          <span class="ps-token" style="color:rgba(255,255,255,0.45)">--gs-color-grey-90</span>
-        </div>
-        <div class="primary-swatch" :style="{ background: 'var(--gs-color-blue-20)' }">
-          <span class="ps-label" style="color:#013B57">Blue 20</span>
-          <span class="ps-hex" style="color:#0A74A6">{{ resolveColor('--gs-color-blue-20') }}</span>
-          <span class="ps-token" style="color:#39ADE3">--gs-color-blue-20</span>
-        </div>
-        <div class="primary-swatch"
-          :style="{ background: 'var(--gs-color-grey-00)', border: '1px solid var(--gs-color-grey-20)' }">
-          <span class="ps-label" style="color:#1f2124">White</span>
-          <span class="ps-hex" style="color:#6f7176">{{ resolveColor('--gs-color-grey-00') }}</span>
-          <span class="ps-token" style="color:#9c9ea3">--gs-color-grey-00</span>
-        </div>
+  <!-- Primary Colors -->
+  <section class="ds-section">
+    <h2 class="ds-h2">Primary Colors</h2>
+    <p class="ds-body">Core brand colors. The foundation for interactive elements, backgrounds, and typography.</p>
+    <div class="primary-grid">
+      <div class="primary-swatch" :style="{ background: 'var(--gs-color-grey-90)' }">
+        <span class="ps-label" style="color:#ffffff">Shade 90</span>
+        <span class="ps-hex" style="color:rgba(255,255,255,0.75)">{{ resolveColor('--gs-color-grey-90') }}</span>
+        <span class="ps-token" style="color:rgba(255,255,255,0.45)">--gs-color-grey-90</span>
       </div>
-    </section>
+      <div class="primary-swatch" :style="{ background: 'var(--gs-color-blue-20)' }">
+        <span class="ps-label" style="color:#013B57">Blue 20</span>
+        <span class="ps-hex" style="color:#0A74A6">{{ resolveColor('--gs-color-blue-20') }}</span>
+        <span class="ps-token" style="color:#39ADE3">--gs-color-blue-20</span>
+      </div>
+      <div class="primary-swatch"
+        :style="{ background: 'var(--gs-color-grey-00)', border: '1px solid var(--gs-color-grey-20)' }">
+        <span class="ps-label" style="color:#1f2124">White</span>
+        <span class="ps-hex" style="color:#6f7176">{{ resolveColor('--gs-color-grey-00') }}</span>
+        <span class="ps-token" style="color:#9c9ea3">--gs-color-grey-00</span>
+      </div>
+    </div>
+  </section>
 
-    <!-- Extended Palette -->
-    <section class="ds-section">
-      <h2 class="ds-h2">Extended Palette</h2>
-      <div class="palettes-list">
-        <div v-for="p in PALETTES" :key="p.prefix" class="palette-row">
-          <div class="palette-header">
-            <span class="palette-name">{{ p.name }}</span>
-            <span v-if="p.tag" class="palette-tag">{{ p.tag }}</span>
-            <span class="palette-desc">{{ p.description }}</span>
-          </div>
-          <div class="palette-strip">
-            <div v-for="s in p.stops" :key="s.stop" class="palette-swatch" :style="{ background: s.hex }"
-              :title="`${p.prefix}/${s.stop} · ${s.hex.toUpperCase()}`">
-              <span class="sw-stop" :style="{ color: isLight(s.hex) ? '#1f2124' : '#ffffff' }">{{ s.stop }}</span>
-              <span class="sw-hex" :style="{ color: isLight(s.hex) ? '#36383b' : '#ffffff' }">{{ s.hex.toUpperCase()
-                }}</span>
-            </div>
+  <!-- Extended Palette -->
+  <section class="ds-section">
+    <h2 class="ds-h2">Extended Palette</h2>
+    <div class="palettes-list">
+      <div v-for="p in PALETTES" :key="p.prefix" class="palette-row">
+        <div class="palette-header">
+          <span class="palette-name">{{ p.name }}</span>
+          <span v-if="p.tag" class="palette-tag">{{ p.tag }}</span>
+          <span class="palette-desc">{{ p.description }}</span>
+        </div>
+        <div class="palette-strip">
+          <div v-for="s in p.stops" :key="s.stop" class="palette-swatch" :style="{ background: s.hex }"
+            :title="`${p.prefix}/${s.stop} · ${s.hex.toUpperCase()}`">
+            <span class="sw-stop" :style="{ color: isLight(s.hex) ? '#1f2124' : '#ffffff' }">{{ s.stop }}</span>
+            <span class="sw-hex" :style="{ color: isLight(s.hex) ? '#36383b' : '#ffffff' }">{{ s.hex.toUpperCase()
+              }}</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Token Reference -->
-    <section class="ds-section">
-      <h2 class="ds-h2">Token Reference</h2>
-      <p class="ds-body">
-        All color variables sourced from <b><code>variables.scss</code></b>. Reference in CSS as
-        <code>var(--gs-color-blue-70)</code>.
-      </p>
-      <div class="color-token-grid">
-        <div v-for="p in PALETTES" :key="p.prefix" class="token-card">
-          <p class="token-card-title">
-            {{ p.name }}
-            <span v-if="p.tag" class="token-card-tag"> &ndash; {{ p.tag }}</span>
-          </p>
-          <table class="token-table">
-            <thead>
-              <tr>
-                <th class="col-stop">Stop</th>
-                <th>Variable</th>
-                <th>Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="s in p.stops" :key="s.stop">
-                <td class="cell-stop">{{ s.stop }}</td>
-                <td><code>--gs-color-{{ p.prefix }}-{{ s.stop }}</code></td>
-                <td class="cell-value">
-                  <span class="stop-swatch" :style="{ background: s.hex }" />
-                  <span class="cell-hex">{{ s.hex.toUpperCase() }}</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+  <!-- Token Reference -->
+  <section class="ds-section">
+    <h2 class="ds-h2">Token Reference</h2>
+    <p class="ds-body">
+      All color variables sourced from <b><code>variables.scss</code></b>. Reference in CSS as
+      <code>var(--gs-color-blue-70)</code>.
+    </p>
+    <div class="color-token-grid">
+      <div v-for="p in PALETTES" :key="p.prefix" class="token-card">
+        <p class="token-card-title">
+          {{ p.name }}
+          <span v-if="p.tag" class="token-card-tag"> &ndash; {{ p.tag }}</span>
+        </p>
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th class="col-stop">Stop</th>
+              <th>Variable</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="s in p.stops" :key="s.stop">
+              <td class="cell-stop">{{ s.stop }}</td>
+              <td><code>--gs-color-{{ p.prefix }}-{{ s.stop }}</code></td>
+              <td class="cell-value">
+                <span class="stop-swatch" :style="{ background: s.hex }" />
+                <span class="cell-hex">{{ s.hex.toUpperCase() }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </section>
-
-  </main>
+    </div>
+  </section>
 </template>
 
 <style scoped>
 /* ─── Layout ────────────────────────────────────────────────── */
-.ds-main {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 48px 40px 80px;
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
-}
-
-.ds-section {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
 .ds-h1 {
   font-size: 32px;
   font-weight: 700;
