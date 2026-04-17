@@ -39,6 +39,11 @@ const PALETTE_DEFS = [
     description: 'Warnings, cautions, and attention-required indicators.',
     stops: ['100', '90', '80', '70', '60', '50', '40', '30', '20', '10'],
   },
+  {
+    name: 'Vivid Blue', prefix: 'vivid-blue',
+    description: 'Another set of blue colors.',
+    stops: ['100', '90', '80', '70', '60', '50', '40', '30', '20', '10'],
+  },
 ]
 
 // Reads the resolved value of a CSS custom property from the document root.
@@ -67,7 +72,6 @@ onMounted(() => {
 </script>
 
 <template>
-
   <!-- Title -->
   <section class="ds-section">
     <h1 class="ds-h1">Colors</h1>
@@ -80,7 +84,7 @@ onMounted(() => {
     <p class="ds-body">Core brand colors. The foundation for interactive elements, backgrounds, and typography.</p>
     <div class="primary-grid">
       <div class="primary-swatch" :style="{ background: 'var(--gs-color-grey-90)' }">
-        <span class="ps-label" style="color:#ffffff">Shade 90</span>
+        <span class="ps-label" style="color:#ffffff">Grey 90</span>
         <span class="ps-hex" style="color:rgba(255,255,255,0.75)">{{ resolveColor('--gs-color-grey-90') }}</span>
         <span class="ps-token" style="color:rgba(255,255,255,0.45)">--gs-color-grey-90</span>
       </div>
