@@ -72,122 +72,100 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- Title -->
-  <section class="ds-section">
-    <h1 class="ds-h1">Colors</h1>
-    <p class="ds-lead">7 families · 10–12 stops · sourced from <b><code>variables.scss</code></b>.</p>
-  </section>
+  <div class="gs-doc colors-doc">
+    <!-- Title -->
+    <section class="gs-section">
+      <h1 class="gs-h1">Colors</h1>
+      <p class="gs-lead">{{ PALETTE_DEFS.length }} families · 10–12 stops · sourced from
+        <b><code>variables.scss</code></b>.
+      </p>
+    </section>
 
-  <!-- Primary Colors -->
-  <section class="ds-section">
-    <h2 class="ds-h2">Primary Colors</h2>
-    <p class="ds-body">Core brand colors. The foundation for interactive elements, backgrounds, and typography.</p>
-    <div class="primary-grid">
-      <div class="primary-swatch" :style="{ background: 'var(--gs-color-grey-90)' }">
-        <span class="ps-label" style="color:#ffffff">Grey 90</span>
-        <span class="ps-hex" style="color:rgba(255,255,255,0.75)">{{ resolveColor('--gs-color-grey-90') }}</span>
-        <span class="ps-token" style="color:rgba(255,255,255,0.45)">--gs-color-grey-90</span>
-      </div>
-      <div class="primary-swatch" :style="{ background: 'var(--gs-color-blue-20)' }">
-        <span class="ps-label" style="color:#013B57">Blue 20</span>
-        <span class="ps-hex" style="color:#0A74A6">{{ resolveColor('--gs-color-blue-20') }}</span>
-        <span class="ps-token" style="color:#39ADE3">--gs-color-blue-20</span>
-      </div>
-      <div class="primary-swatch"
-        :style="{ background: 'var(--gs-color-grey-00)', border: '1px solid var(--gs-color-grey-20)' }">
-        <span class="ps-label" style="color:#1f2124">White</span>
-        <span class="ps-hex" style="color:#6f7176">{{ resolveColor('--gs-color-grey-00') }}</span>
-        <span class="ps-token" style="color:#9c9ea3">--gs-color-grey-00</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Extended Palette -->
-  <section class="ds-section">
-    <h2 class="ds-h2">Extended Palette</h2>
-    <div class="palettes-list">
-      <div v-for="p in PALETTES" :key="p.prefix" class="palette-row">
-        <div class="palette-header">
-          <span class="palette-name">{{ p.name }}</span>
-          <span v-if="p.tag" class="palette-tag">{{ p.tag }}</span>
-          <span class="palette-desc">{{ p.description }}</span>
+    <!-- Primary Colors -->
+    <section class="gs-section">
+      <h2 class="gs-h2">Primary Colors</h2>
+      <p class="gs-body">Core brand colors. The foundation for interactive elements, backgrounds, and typography.</p>
+      <div class="primary-grid">
+        <div class="primary-swatch" :style="{ background: 'var(--gs-color-grey-90)' }">
+          <span class="ps-label" style="color:#ffffff">Grey 90</span>
+          <span class="ps-hex" style="color:rgba(255,255,255,0.75)">{{ resolveColor('--gs-color-grey-90') }}</span>
+          <span class="ps-token" style="color:rgba(255,255,255,0.45)">--gs-color-grey-90</span>
         </div>
-        <div class="palette-strip">
-          <div v-for="s in p.stops" :key="s.stop" class="palette-swatch" :style="{ background: s.hex }"
-            :title="`${p.prefix}/${s.stop} · ${s.hex.toUpperCase()}`">
-            <span class="sw-stop" :style="{ color: isLight(s.hex) ? '#1f2124' : '#ffffff' }">{{ s.stop }}</span>
-            <span class="sw-hex" :style="{ color: isLight(s.hex) ? '#36383b' : '#ffffff' }">{{ s.hex.toUpperCase()
+        <div class="primary-swatch" :style="{ background: 'var(--gs-color-blue-20)' }">
+          <span class="ps-label" style="color:#013B57">Blue 20</span>
+          <span class="ps-hex" style="color:#0A74A6">{{ resolveColor('--gs-color-blue-20') }}</span>
+          <span class="ps-token" style="color:#39ADE3">--gs-color-blue-20</span>
+        </div>
+        <div class="primary-swatch"
+          :style="{ background: 'var(--gs-color-grey-00)', border: '1px solid var(--gs-color-grey-20)' }">
+          <span class="ps-label" style="color:#1f2124">White</span>
+          <span class="ps-hex" style="color:#6f7176">{{ resolveColor('--gs-color-grey-00') }}</span>
+          <span class="ps-token" style="color:#9c9ea3">--gs-color-grey-00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Extended Palette -->
+    <section class="gs-section">
+      <h2 class="gs-h2">Extended Palette</h2>
+      <div class="palettes-list">
+        <div v-for="p in PALETTES" :key="p.prefix" class="palette-row">
+          <div class="palette-header">
+            <span class="palette-name">{{ p.name }}</span>
+            <span v-if="p.tag" class="palette-tag">{{ p.tag }}</span>
+            <span class="palette-desc">{{ p.description }}</span>
+          </div>
+          <div class="palette-strip">
+            <div v-for="s in p.stops" :key="s.stop" class="palette-swatch" :style="{ background: s.hex }"
+              :title="`${p.prefix}/${s.stop} · ${s.hex.toUpperCase()}`">
+              <span class="sw-stop" :style="{ color: isLight(s.hex) ? '#1f2124' : '#ffffff' }">{{ s.stop }}</span>
+              <span class="sw-hex" :style="{ color: isLight(s.hex) ? '#36383b' : '#ffffff' }">{{ s.hex.toUpperCase()
               }}</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Token Reference -->
-  <section class="ds-section">
-    <h2 class="ds-h2">Token Reference</h2>
-    <p class="ds-body">
-      All color variables sourced from <b><code>variables.scss</code></b>. Reference in CSS as
-      <code>var(--gs-color-blue-70)</code>.
-    </p>
-    <div class="color-token-grid">
-      <div v-for="p in PALETTES" :key="p.prefix" class="token-card">
-        <p class="token-card-title">
-          {{ p.name }}
-          <span v-if="p.tag" class="token-card-tag"> &ndash; {{ p.tag }}</span>
-        </p>
-        <table class="token-table">
-          <thead>
-            <tr>
-              <th class="col-stop">Stop</th>
-              <th>Variable</th>
-              <th>Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="s in p.stops" :key="s.stop">
-              <td class="cell-stop">{{ s.stop }}</td>
-              <td><code>--gs-color-{{ p.prefix }}-{{ s.stop }}</code></td>
-              <td class="cell-value">
-                <span class="stop-swatch" :style="{ background: s.hex }" />
-                <span class="cell-hex">{{ s.hex.toUpperCase() }}</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- Token Reference -->
+    <section class="gs-section">
+      <h2 class="gs-h2">Token Reference</h2>
+      <p class="gs-body">
+        All color variables sourced from <b><code>variables.scss</code></b>. Reference in CSS as
+        <code>var(--gs-color-blue-70)</code>.
+      </p>
+      <div class="color-token-grid">
+        <div v-for="p in PALETTES" :key="p.prefix" class="token-card">
+          <p class="token-card-title">
+            {{ p.name }}
+            <span v-if="p.tag" class="token-card-tag"> &ndash; {{ p.tag }}</span>
+          </p>
+          <table class="token-table">
+            <thead>
+              <tr>
+                <th class="col-stop">Stop</th>
+                <th>Variable</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="s in p.stops" :key="s.stop">
+                <td class="cell-stop">{{ s.stop }}</td>
+                <td><code>--gs-color-{{ p.prefix }}-{{ s.stop }}</code></td>
+                <td class="cell-value">
+                  <span class="stop-swatch" :style="{ background: s.hex }" />
+                  <span class="cell-hex">{{ s.hex.toUpperCase() }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </template>
 
 <style scoped>
-/* ─── Layout ────────────────────────────────────────────────── */
-.ds-h1 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--grey-100);
-  line-height: 1.1;
-}
-
-.ds-h2 {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--gs-color-grey-90);
-}
-
-.ds-lead {
-  font-size: 16px;
-  color: var(--gs-color-grey-70);
-  margin-top: -8px;
-}
-
-.ds-body {
-  font-size: 14px;
-  color: var(--gs-color-grey-70);
-  line-height: 1.6;
-}
-
 /* ─── Primary swatches ──────────────────────────────────────── */
 .primary-grid {
   display: grid;
@@ -398,10 +376,6 @@ onMounted(() => {
 }
 
 @media (max-width: 768px) {
-  .ds-main {
-    padding: 32px 20px 60px;
-  }
-
   .color-token-grid {
     grid-template-columns: 1fr;
   }
