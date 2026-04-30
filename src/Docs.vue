@@ -3,43 +3,43 @@ import { RouterLink, RouterView } from "vue-router";
 </script>
 
 <template>
-  <div class="gs-app">
+  <div class="doc-app">
     <!-- ── Top bar ──────────────────────────────────────────── -->
-    <header class="gs-header">
-      <div class="gs-header__brand">
+    <header class="doc-header">
+      <div class="doc-header__brand">
         <img src="./assets/gsfleet-logo.svg" alt="Logo" height="20" />
-        <span class="gs-header__divider">|</span>
-        <span class="gs-header__title">Design System</span>
+        <span class="doc-header__divider">|</span>
+        <span class="doc-header__title">Design System</span>
       </div>
-      <span class="gs-header__badge">v0.1.0</span>
+      <span class="doc-header__badge">v0.1.0</span>
     </header>
 
     <!-- ── Body: sidebar + content ─────────────────────────── -->
-    <div class="gs-body">
-      <aside class="gs-sidebar">
-        <div class="gs-sidebar__group">
-          <p class="gs-sidebar__group-label">Foundations</p>
-          <RouterLink to="/colors" :class="['gs-sidebar__item']" active-class="active">
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+        <div class="doc-sidebar__group">
+          <p class="doc-sidebar__group-label">Foundations</p>
+          <RouterLink to="/colors" :class="['doc-sidebar__item']" active-class="active">
             Colors
           </RouterLink>
-          <RouterLink to="/typography" :class="['gs-sidebar__item']" active-class="active">
+          <RouterLink to="/typography" :class="['doc-sidebar__item']" active-class="active">
             Typography
           </RouterLink>
-          <RouterLink to="/icons" :class="['gs-sidebar__item']" active-class="active">
+          <RouterLink to="/icons" :class="['doc-sidebar__item']" active-class="active">
             Icons
           </RouterLink>
         </div>
 
-        <div class="gs-sidebar__group">
-          <p class="gs-sidebar__group-label">Components</p>
-          <RouterLink to="/buttons" :class="['gs-sidebar__item']" active-class="active">
+        <div class="doc-sidebar__group">
+          <p class="doc-sidebar__group-label">Components</p>
+          <RouterLink to="/buttons" :class="['doc-sidebar__item']" active-class="active">
             Button
           </RouterLink>
         </div>
       </aside>
 
-      <div class="gs-content">
-        <main class="gs-main">
+      <div class="doc-content">
+        <main class="doc-main">
           <RouterView />
         </main>
       </div>
@@ -49,7 +49,7 @@ import { RouterLink, RouterView } from "vue-router";
 
 <style lang="scss">
 /* ── Shell ────────────────────────────────────────────────────── */
-.gs-app {
+.doc-app {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -57,7 +57,7 @@ import { RouterLink, RouterView } from "vue-router";
 }
 
 /* ── Header ───────────────────────────────────────────────────── */
-.gs-header {
+.doc-header {
   height: 56px;
   background: $gs-color-grey-90;
   color: $gs-color-light;
@@ -71,24 +71,24 @@ import { RouterLink, RouterView } from "vue-router";
   flex-shrink: 0;
 }
 
-.gs-header__brand {
+.doc-header__brand {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.gs-header__divider {
+.doc-header__divider {
   color: $gs-color-grey-50;
   font-size: 18px;
 }
 
-.gs-header__title {
+.doc-header__title {
   font-size: 14px;
   color: $gs-color-grey-70;
   font-weight: 400;
 }
 
-.gs-header__badge {
+.doc-header__badge {
   font-size: 11px;
   font-weight: 600;
   color: $gs-color-grey-70;
@@ -98,14 +98,14 @@ import { RouterLink, RouterView } from "vue-router";
 }
 
 /* ── Body ─────────────────────────────────────────────────────── */
-.gs-body {
+.doc-layout {
   display: flex;
   flex: 1;
   min-height: 0;
 }
 
 /* ── Sidebar ──────────────────────────────────────────────────── */
-.gs-sidebar {
+.doc-sidebar {
   width: 220px;
   background: $gs-color-grey-00;
   border-right: 1px solid $gs-color-grey-20;
@@ -118,15 +118,15 @@ import { RouterLink, RouterView } from "vue-router";
   flex-direction: column;
 }
 
-.gs-sidebar__group {
+.doc-sidebar__group {
   padding: 20px 0 4px;
 }
 
-.gs-sidebar__group + .gs-sidebar__group {
+.doc-sidebar__group+.doc-sidebar__group {
   border-top: 1px solid $gs-color-grey-10;
 }
 
-.gs-sidebar__group-label {
+.doc-sidebar__group-label {
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -135,7 +135,7 @@ import { RouterLink, RouterView } from "vue-router";
   padding: 0 16px 6px;
 }
 
-.gs-sidebar__item {
+.doc-sidebar__item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -156,18 +156,18 @@ import { RouterLink, RouterView } from "vue-router";
   position: relative;
 }
 
-.gs-sidebar__item:hover {
+.doc-sidebar__item:hover {
   background: $gs-color-grey-05;
   color: $gs-color-grey-90;
 }
 
-.gs-sidebar__item.active {
+.doc-sidebar__item.active {
   background: $gs-color-blue-10;
   color: $gs-color-blue-80;
   font-weight: 500;
 }
 
-.gs-sidebar__item.active::before {
+.doc-sidebar__item.active::before {
   content: "";
   position: absolute;
   left: 0;
@@ -178,7 +178,7 @@ import { RouterLink, RouterView } from "vue-router";
   border-radius: 0 2px 2px 0;
 }
 
-.gs-sidebar__item-icon {
+.doc-sidebar__item-icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -186,74 +186,101 @@ import { RouterLink, RouterView } from "vue-router";
 }
 
 /* ── Content ──────────────────────────────────────────────────── */
-.gs-content {
+.doc-content {
   flex: 1;
   min-width: 0;
   background: $gs-color-grey-05;
   overflow-y: auto;
 }
 
-.gs-main {
-  > .gs-doc {
+.doc-main {
+  >.doc-page {
     max-width: 1400px;
     margin: 0 auto;
     padding: 48px 40px 80px;
     display: flex;
     flex-direction: column;
-    gap: 56px;
+    gap: 36px;
   }
-}
-
-.gs-section {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* ─── Layout ────────────────────────────────────────────────── */
-.gs-h1 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--grey-100);
-  line-height: 1.1;
-}
-
-.gs-h2 {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--gs-color-grey-90);
-}
-
-.gs-lead {
-  font-size: 16px;
-  color: var(--gs-color-grey-70);
-  margin-top: -8px;
-}
-
-.gs-body {
-  font-size: 14px;
-  color: var(--gs-color-grey-70);
-  line-height: 1.6;
 }
 
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .gs-main {
+  .doc-main {
     padding: 32px 20px 60px;
   }
 
-  .gs-sidebar {
+  .doc-sidebar {
     display: none;
   }
 
-  .gs-header {
+  .doc-header {
     padding: 0 20px;
   }
 }
 
-@media (max-width: 900px) {
-  .primary-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* ── Doc page shared ───────────────────────────────────────────── */
+.doc-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.doc-h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: $gs-color-grey-100;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.doc-h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: $gs-color-grey-100;
+  margin: 0;
+}
+
+.doc-lead {
+  font-size: 16px;
+  color: $gs-color-grey-70;
+  margin: 0;
+}
+
+.doc-body {
+  font-size: 14px;
+  color: $gs-color-grey-70;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.doc-code {
+  font-family: "SFMono-Regular", "Consolas", monospace;
+  font-size: 13px;
+  background: $gs-color-grey-10;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: $gs-color-grey-90;
+}
+
+.doc-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.group-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.group-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: $gs-color-grey-60;
+  background: $gs-color-grey-10;
+  padding: 2px 8px;
+  border-radius: 20px;
 }
 </style>

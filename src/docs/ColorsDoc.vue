@@ -94,57 +94,53 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="gs-doc colors-doc">
+  <div class="doc-page colors-doc">
     <!-- Title -->
-    <section class="gs-section">
-      <h1 class="gs-h1">Colors</h1>
-      <p class="gs-lead">
-        {{ PALETTE_DEFS.length }} families · 10–12 stops · sourced from
-        <b><code>variables.scss</code></b
-        >.
-      </p>
-    </section>
+    <div class="doc-page-header">
+      <h1 class="doc-h1">Colors</h1>
+      <p class="doc-lead">{{ PALETTE_DEFS.length }} families · 10–12 stops · sourced from
+        <b><code>variables.scss</code></b>.</p>
+    </div>
 
     <!-- Primary Colors -->
-    <section class="gs-section">
-      <h2 class="gs-h2">Primary Colors</h2>
-      <p class="gs-body">
-        Core brand colors. The foundation for interactive elements, backgrounds, and typography.
-      </p>
+    <section class="doc-section">
+      <div class="group-header">
+        <h2 class="doc-h2">Primary Colors</h2>
+      </div>
+      <p class="doc-body">Core brand colors. The foundation for interactive elements, backgrounds, and typography.</p>
       <div class="primary-grid">
         <div class="primary-swatch" :style="{ background: 'var(--gs-color-grey-90)' }">
           <span class="ps-label" style="color: #ffffff">Grey 90</span>
           <span class="ps-hex" style="color: rgba(255, 255, 255, 0.75)">{{
             resolveColor("--gs-color-grey-90")
-          }}</span>
+            }}</span>
           <span class="ps-token" style="color: rgba(255, 255, 255, 0.45)">--gs-color-grey-90</span>
         </div>
         <div class="primary-swatch" :style="{ background: 'var(--gs-color-blue-20)' }">
           <span class="ps-label" style="color: #013b57">Blue 20</span>
           <span class="ps-hex" style="color: #0a74a6">{{
             resolveColor("--gs-color-blue-20")
-          }}</span>
+            }}</span>
           <span class="ps-token" style="color: #39ade3">--gs-color-blue-20</span>
         </div>
-        <div
-          class="primary-swatch"
-          :style="{
-            background: 'var(--gs-color-grey-00)',
-            border: '1px solid var(--gs-color-grey-20)',
-          }"
-        >
+        <div class="primary-swatch" :style="{
+          background: 'var(--gs-color-grey-00)',
+          border: '1px solid var(--gs-color-grey-20)',
+        }">
           <span class="ps-label" style="color: #1f2124">White</span>
           <span class="ps-hex" style="color: #6f7176">{{
             resolveColor("--gs-color-grey-00")
-          }}</span>
+            }}</span>
           <span class="ps-token" style="color: #9c9ea3">--gs-color-grey-00</span>
         </div>
       </div>
     </section>
 
     <!-- Extended Palette -->
-    <section class="gs-section">
-      <h2 class="gs-h2">Extended Palette</h2>
+    <section class="doc-section">
+      <div class="group-header">
+        <h2 class="doc-h2">Extended Palette</h2>
+      </div>
       <div class="palettes-list">
         <div v-for="p in PALETTES" :key="p.prefix" class="palette-row">
           <div class="palette-header">
@@ -153,19 +149,14 @@ onMounted(() => {
             <span class="palette-desc">{{ p.description }}</span>
           </div>
           <div class="palette-strip">
-            <div
-              v-for="s in p.stops"
-              :key="s.stop"
-              class="palette-swatch"
-              :style="{ background: s.hex }"
-              :title="`${p.prefix}/${s.stop} · ${s.hex.toUpperCase()}`"
-            >
+            <div v-for="s in p.stops" :key="s.stop" class="palette-swatch" :style="{ background: s.hex }"
+              :title="`${p.prefix}/${s.stop} · ${s.hex.toUpperCase()}`">
               <span class="sw-stop" :style="{ color: isLight(s.hex) ? '#1f2124' : '#ffffff' }">{{
                 s.stop
-              }}</span>
+                }}</span>
               <span class="sw-hex" :style="{ color: isLight(s.hex) ? '#36383b' : '#ffffff' }">{{
                 s.hex.toUpperCase()
-              }}</span>
+                }}</span>
             </div>
           </div>
         </div>
@@ -173,12 +164,12 @@ onMounted(() => {
     </section>
 
     <!-- Token Reference -->
-    <section class="gs-section">
-      <h2 class="gs-h2">Token Reference</h2>
-      <p class="gs-body">
-        All color variables sourced from <b><code>variables.scss</code></b
-        >. Reference in CSS as <code>var(--gs-color-blue-70)</code>.
-      </p>
+    <section class="doc-section">
+      <div class="group-header">
+        <h2 class="doc-h2">Token Reference</h2>
+      </div>
+      <p class="doc-body">All color variables sourced from <b><code>variables.scss</code></b>. Reference in CSS as <code
+          class="doc-code">var(--gs-color-blue-70)</code>.</p>
       <div class="color-token-grid">
         <div v-for="p in PALETTES" :key="p.prefix" class="token-card">
           <p class="token-card-title">
