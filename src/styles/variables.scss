@@ -1,3 +1,28 @@
+/** TYPOGRAPHY **/
+
+// Font family
+$gs-font-family-base: 'Inter', sans-serif;
+
+// Font sizes
+$gs-font-size-sx:  10px;
+$gs-font-size-sm:  12px;
+$gs-font-size-md:  14px;
+$gs-font-size-lg:  16px;
+$gs-font-size-xl:  20px;
+$gs-font-size-xxl: 24px;
+
+// Font weights
+$gs-font-weight-regular: 400;
+$gs-font-weight-medium:  500;
+$gs-font-weight-bold:    700;
+
+// Line heights
+$gs-line-height-sm:  1.2;
+$gs-line-height-md:  1.4;
+$gs-line-height-lg:  1.5;
+$gs-line-height-xl:  1.6;
+$gs-line-height-xxl: 1.75;
+
 /** COLORS **/
 // Grey / Shade
 $gs-color-grey-100: #1F2124;

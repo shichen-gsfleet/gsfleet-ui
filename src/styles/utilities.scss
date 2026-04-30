@@ -1,0 +1,132 @@
+// =============================================================================
+// Typography utility classes
+// =============================================================================
+
+// Base reset — apply Inter across the app
+body {
+  font-family: var(--gs-font-family-base);
+  font-size: var(--gs-font-size-md);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-lg);
+  color: $gs-color-grey-100;
+}
+
+// Headlines
+.gs-h1 {
+  font-size: 32px;
+  font-weight: var(--gs-font-weight-bold);
+  line-height: var(--gs-line-height-sm);
+}
+
+.gs-h2 {
+  font-size: 24px;
+  font-weight: var(--gs-font-weight-bold);
+  line-height: var(--gs-line-height-sm);
+}
+
+.gs-h3 {
+  font-size: 20px;
+  font-weight: var(--gs-font-weight-bold);
+  line-height: var(--gs-line-height-md);
+}
+
+.gs-h4 {
+  font-size: var(--gs-font-size-lg);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-md);
+}
+
+.gs-h5 {
+  font-size: var(--gs-font-size-md);
+  font-weight: var(--gs-font-weight-bold);
+  line-height: var(--gs-line-height-md);
+}
+
+.gs-h6 {
+  font-size: var(--gs-font-size-sm);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-md);
+  font-style: italic;
+}
+
+// Body
+.gs-body {
+  font-size: var(--gs-font-size-md);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-lg);
+}
+
+.gs-body-subtitle {
+  font-size: var(--gs-font-size-md);
+  font-weight: var(--gs-font-weight-medium);
+  line-height: var(--gs-line-height-lg);
+}
+
+.gs-body-disabled {
+  font-size: var(--gs-font-size-md);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-lg);
+  color: $gs-color-grey-40;
+}
+
+// Button
+.gs-button-label-md {
+  font-size: var(--gs-font-size-md);
+  font-weight: var(--gs-font-weight-medium);
+  line-height: var(--gs-line-height-md);
+}
+
+.gs-button-label-xl {
+  font-size: var(--gs-font-size-lg);
+  font-weight: var(--gs-font-weight-medium);
+  line-height: var(--gs-line-height-md);
+}
+
+.gs-button-label-md-nav {
+  font-size: var(--gs-font-size-sm);
+  font-weight: var(--gs-font-weight-medium);
+  line-height: var(--gs-line-height-md);
+}
+
+// Other
+.gs-link {
+  font-size: var(--gs-font-size-md);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-lg);
+  color: $gs-color-blue-60;
+  text-decoration: underline;
+}
+
+.gs-supporting-label {
+  font-size: var(--gs-font-size-sx);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-md);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gs-label {
+  font-size: var(--gs-font-size-md);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-md);
+}
+
+.gs-supporting {
+  font-size: var(--gs-font-size-sm);
+  font-weight: var(--gs-font-weight-regular);
+  line-height: var(--gs-line-height-md);
+  color: $gs-color-grey-60;
+}
+
+// Severity
+.gs-text-success {
+  color: $gs-color-green-70;
+}
+
+.gs-text-warning {
+  color: $gs-color-orange-60;
+}
+
+.gs-text-danger {
+  color: $gs-color-red-60;
+}

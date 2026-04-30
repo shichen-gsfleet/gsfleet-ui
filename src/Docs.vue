@@ -23,6 +23,9 @@ import { RouterLink, RouterView } from 'vue-router'
           <RouterLink to="/colors" :class="['gs-sidebar__item']" active-class="active">
             Colors
           </RouterLink>
+          <RouterLink to="/typography" :class="['gs-sidebar__item']" active-class="active">
+            Typography
+          </RouterLink>
           <RouterLink to="/icons" :class="['gs-sidebar__item']" active-class="active">
             Icons
           </RouterLink>

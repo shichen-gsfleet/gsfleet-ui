@@ -4,6 +4,29 @@
 // SCSS variables are injected automatically via Vite's additionalData.
 
 :root {
+  // Typography — font family
+  --gs-font-family-base: #{$gs-font-family-base};
+
+  // Typography — font sizes
+  --gs-font-size-sx:  #{$gs-font-size-sx};
+  --gs-font-size-sm:  #{$gs-font-size-sm};
+  --gs-font-size-md:  #{$gs-font-size-md};
+  --gs-font-size-lg:  #{$gs-font-size-lg};
+  --gs-font-size-xl:  #{$gs-font-size-xl};
+  --gs-font-size-xxl: #{$gs-font-size-xxl};
+
+  // Typography — font weights
+  --gs-font-weight-regular: #{$gs-font-weight-regular};
+  --gs-font-weight-medium:  #{$gs-font-weight-medium};
+  --gs-font-weight-bold:    #{$gs-font-weight-bold};
+
+  // Typography — line heights
+  --gs-line-height-sm:  #{$gs-line-height-sm};
+  --gs-line-height-md:  #{$gs-line-height-md};
+  --gs-line-height-lg:  #{$gs-line-height-lg};
+  --gs-line-height-xl:  #{$gs-line-height-xl};
+  --gs-line-height-xxl: #{$gs-line-height-xxl};
+
   // Grey
   --gs-color-grey-100: #{$gs-color-grey-100};
   --gs-color-grey-90:  #{$gs-color-grey-90};
