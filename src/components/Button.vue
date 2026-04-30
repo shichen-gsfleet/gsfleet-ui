@@ -1,17 +1,9 @@
+<script lang="ts">
+export type ButtonSize = 'small' | 'medium' | 'large';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'quiet';
+</script>
+
 <script setup lang="ts">
-enum ButtonSize {
-	SMALL = "small",
-	MEDIUM = "medium",
-	LARGE = "large",
-}
-
-enum ButtonVariant {
-	PRIMARY = "primary",
-	SECONDARY = "secondary",
-	TERTIARY = "tertiary",
-	QUIET = "quiet",
-}
-
 const props = withDefaults(
 	defineProps<{
 		label?: string;
@@ -19,8 +11,8 @@ const props = withDefaults(
 		variant?: ButtonVariant;
 	}>(),
 	{
-		size: ButtonSize.MEDIUM,
-		variant: ButtonVariant.PRIMARY,
+		size: 'medium',
+		variant: 'primary',
 	}
 );
 
@@ -29,11 +21,6 @@ const classes = [
 	props.size ? `gs-btn-${props.size}` : "",
 	props.variant ? `gs-btn-${props.variant}` : "",
 ].join(" ");
-
-defineExpose({
-	ButtonSize,
-	ButtonVariant,
-});
 </script>
 
 <template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import IconDriving from '@/components/icons/IconDriving.vue';
-import Icon, { IconName } from '../components/Icon.vue';
+import Icon from '../components/Icon.vue';
+import type { IconName } from '../components/Icon.vue';
 
 const icons: IconName[] = ['available', 'driving', 'rest', 'unknown', 'work'];
 </script>

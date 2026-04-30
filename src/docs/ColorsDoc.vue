@@ -1,5 +1,8 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
+
+interface PaletteStop { stop: string; token: string; hex: string }
+interface Palette { name: string; prefix: string; description: string; tag?: string; stops: PaletteStop[] }
 
 // Palette definitions — only structure and stop names are stored here.
 // Actual hex values are resolved at runtime from CSS custom properties.
@@ -47,18 +50,18 @@ const PALETTE_DEFS = [
 ]
 
 // Reads the resolved value of a CSS custom property from the document root.
-function resolveColor(token) {
+function resolveColor(token: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(token).trim().toUpperCase()
 }
 
-function isLight(hex) {
+function isLight(hex: string): boolean {
   const r = parseInt(hex.slice(1, 3), 16)
   const g = parseInt(hex.slice(3, 5), 16)
   const b = parseInt(hex.slice(5, 7), 16)
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.50
 }
 
-const PALETTES = ref([])
+const PALETTES = ref<Palette[]>([])
 
 onMounted(() => {
   PALETTES.value = PALETTE_DEFS.map(p => ({
@@ -120,7 +123,7 @@ onMounted(() => {
               :title="`${p.prefix}/${s.stop} · ${s.hex.toUpperCase()}`">
               <span class="sw-stop" :style="{ color: isLight(s.hex) ? '#1f2124' : '#ffffff' }">{{ s.stop }}</span>
               <span class="sw-hex" :style="{ color: isLight(s.hex) ? '#36383b' : '#ffffff' }">{{ s.hex.toUpperCase()
-              }}</span>
+                }}</span>
             </div>
           </div>
         </div>

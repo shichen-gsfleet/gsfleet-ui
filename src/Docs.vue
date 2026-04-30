@@ -1,10 +1,9 @@
-<script setup>
+<script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
   <div class="gs-app">
-
     <!-- ── Top bar ──────────────────────────────────────────── -->
     <header class="gs-header">
       <div class="gs-header__brand">
