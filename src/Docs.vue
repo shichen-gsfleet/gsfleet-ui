@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterLink, RouterView } from "vue-router";
 </script>
 
 <template>
@@ -16,7 +16,6 @@ import { RouterLink, RouterView } from 'vue-router'
 
     <!-- ── Body: sidebar + content ─────────────────────────── -->
     <div class="gs-body">
-
       <aside class="gs-sidebar">
         <div class="gs-sidebar__group">
           <p class="gs-sidebar__group-label">Foundations</p>
@@ -44,7 +43,6 @@ import { RouterLink, RouterView } from 'vue-router'
           <RouterView />
         </main>
       </div>
-
     </div>
   </div>
 </template>
@@ -94,7 +92,7 @@ import { RouterLink, RouterView } from 'vue-router'
   font-size: 11px;
   font-weight: 600;
   color: $gs-color-grey-70;
-  background: rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, 0.08);
   padding: 3px 8px;
   border-radius: 20px;
 }
@@ -124,7 +122,7 @@ import { RouterLink, RouterView } from 'vue-router'
   padding: 20px 0 4px;
 }
 
-.gs-sidebar__group+.gs-sidebar__group {
+.gs-sidebar__group + .gs-sidebar__group {
   border-top: 1px solid $gs-color-grey-10;
 }
 
@@ -151,8 +149,10 @@ import { RouterLink, RouterView } from 'vue-router'
   cursor: pointer;
   text-align: left;
   text-decoration: none;
-  font-family: 'Roboto', sans-serif;
-  transition: background 100ms, color 100ms;
+  font-family: "Roboto", sans-serif;
+  transition:
+    background 100ms,
+    color 100ms;
   position: relative;
 }
 
@@ -168,7 +168,7 @@ import { RouterLink, RouterView } from 'vue-router'
 }
 
 .gs-sidebar__item.active::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
@@ -194,7 +194,7 @@ import { RouterLink, RouterView } from 'vue-router'
 }
 
 .gs-main {
-  >.gs-doc {
+  > .gs-doc {
     max-width: 1400px;
     margin: 0 auto;
     padding: 48px 40px 80px;

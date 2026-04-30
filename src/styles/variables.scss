@@ -1,129 +1,129 @@
 /** TYPOGRAPHY **/
 
 // Font family
-$gs-font-family-base: 'Inter', sans-serif;
+$gs-font-family-base: "Inter", sans-serif;
 
 // Font sizes
-$gs-font-size-sx:  10px;
-$gs-font-size-sm:  12px;
-$gs-font-size-md:  14px;
-$gs-font-size-lg:  16px;
-$gs-font-size-xl:  20px;
+$gs-font-size-sx: 10px;
+$gs-font-size-sm: 12px;
+$gs-font-size-md: 14px;
+$gs-font-size-lg: 16px;
+$gs-font-size-xl: 20px;
 $gs-font-size-xxl: 24px;
 
 // Font weights
 $gs-font-weight-regular: 400;
-$gs-font-weight-medium:  500;
-$gs-font-weight-bold:    700;
+$gs-font-weight-medium: 500;
+$gs-font-weight-bold: 700;
 
 // Line heights
-$gs-line-height-sm:  1.2;
-$gs-line-height-md:  1.4;
-$gs-line-height-lg:  1.5;
-$gs-line-height-xl:  1.6;
+$gs-line-height-sm: 1.2;
+$gs-line-height-md: 1.4;
+$gs-line-height-lg: 1.5;
+$gs-line-height-xl: 1.6;
 $gs-line-height-xxl: 1.75;
 
 /** COLORS **/
 // Grey / Shade
-$gs-color-grey-100: #1F2124;
-$gs-color-grey-90: #36383B;
-$gs-color-grey-80: #5D6065;
-$gs-color-grey-70: #6F7176;
-$gs-color-grey-60: #9C9EA3;
-$gs-color-grey-50: #B0B2B7;
-$gs-color-grey-40: #C0C2C6;
-$gs-color-grey-30: #D8D8DA;
-$gs-color-grey-20: #E6E6E7;
-$gs-color-grey-10: #F1F1F2;
-$gs-color-grey-05: #F7F7F8;
-$gs-color-grey-00: #FFFFFF;
+$gs-color-grey-100: #1f2124;
+$gs-color-grey-90: #36383b;
+$gs-color-grey-80: #5d6065;
+$gs-color-grey-70: #6f7176;
+$gs-color-grey-60: #9c9ea3;
+$gs-color-grey-50: #b0b2b7;
+$gs-color-grey-40: #c0c2c6;
+$gs-color-grey-30: #d8d8da;
+$gs-color-grey-20: #e6e6e7;
+$gs-color-grey-10: #f1f1f2;
+$gs-color-grey-05: #f7f7f8;
+$gs-color-grey-00: #ffffff;
 
 // Blue
-$gs-color-blue-100: #013B57;
+$gs-color-blue-100: #013b57;
 $gs-color-blue-90: #075985;
-$gs-color-blue-80: #0369A1;
-$gs-color-blue-70: #0A74A6;
-$gs-color-blue-60: #138CC4;
-$gs-color-blue-50: #39ADE3;
-$gs-color-blue-40: #61BDE9;
-$gs-color-blue-30: #B3E1F7;
-$gs-color-blue-20: #D7EFF9;
-$gs-color-blue-10: #E8F6FF;
+$gs-color-blue-80: #0369a1;
+$gs-color-blue-70: #0a74a6;
+$gs-color-blue-60: #138cc4;
+$gs-color-blue-50: #39ade3;
+$gs-color-blue-40: #61bde9;
+$gs-color-blue-30: #b3e1f7;
+$gs-color-blue-20: #d7eff9;
+$gs-color-blue-10: #e8f6ff;
 
 // Red / Danger
 $gs-color-red-100: #781212;
-$gs-color-red-90: #991B1B;
-$gs-color-red-80: #B91C1C;
-$gs-color-red-70: #DC2626;
-$gs-color-red-60: #F94144;
-$gs-color-red-50: #F87171;
-$gs-color-red-40: #FCA5A5;
-$gs-color-red-30: #FECACA;
-$gs-color-red-20: #FEE2E2;
-$gs-color-red-10: #FEF2F2;
+$gs-color-red-90: #991b1b;
+$gs-color-red-80: #b91c1c;
+$gs-color-red-70: #dc2626;
+$gs-color-red-60: #f94144;
+$gs-color-red-50: #f87171;
+$gs-color-red-40: #fca5a5;
+$gs-color-red-30: #fecaca;
+$gs-color-red-20: #fee2e2;
+$gs-color-red-10: #fef2f2;
 
 // Green / Success
-$gs-color-green-100: #12591C;
-$gs-color-green-90: #247A31;
+$gs-color-green-100: #12591c;
+$gs-color-green-90: #247a31;
 $gs-color-green-80: #469852;
-$gs-color-green-70: #59B767;
-$gs-color-green-60: #64D074;
-$gs-color-green-50: #8BE598;
-$gs-color-green-40: #A8EBB2;
-$gs-color-green-30: #C5F2CB;
-$gs-color-green-20: #E2F8E5;
-$gs-color-green-10: #F1FCF2;
+$gs-color-green-70: #59b767;
+$gs-color-green-60: #64d074;
+$gs-color-green-50: #8be598;
+$gs-color-green-40: #a8ebb2;
+$gs-color-green-30: #c5f2cb;
+$gs-color-green-20: #e2f8e5;
+$gs-color-green-10: #f1fcf2;
 
 // Orange / Warning
 $gs-color-orange-100: #702822;
-$gs-color-orange-90: #AA381A;
-$gs-color-orange-80: #D15801;
-$gs-color-orange-70: #E66304;
-$gs-color-orange-60: #FF6C02;
-$gs-color-orange-50: #FF8935;
-$gs-color-orange-40: #FFA767;
-$gs-color-orange-30: #FFC49A;
-$gs-color-orange-20: #FFE2CC;
-$gs-color-orange-10: #FFF0E6;
-$gs-color-orange-05: #FCF9F5;
+$gs-color-orange-90: #aa381a;
+$gs-color-orange-80: #d15801;
+$gs-color-orange-70: #e66304;
+$gs-color-orange-60: #ff6c02;
+$gs-color-orange-50: #ff8935;
+$gs-color-orange-40: #ffa767;
+$gs-color-orange-30: #ffc49a;
+$gs-color-orange-20: #ffe2cc;
+$gs-color-orange-10: #fff0e6;
+$gs-color-orange-05: #fcf9f5;
 
 // Purple / Highlight
 $gs-color-purple-100: #010028;
-$gs-color-purple-90: #02005F;
+$gs-color-purple-90: #02005f;
 $gs-color-purple-80: #553698;
-$gs-color-purple-70: #6A3FC8;
-$gs-color-purple-60: #8251F4;
-$gs-color-purple-50: #A078FB;
-$gs-color-purple-40: #BEA3FD;
-$gs-color-purple-30: #D8C8FF;
-$gs-color-purple-20: #E4DAFF;
-$gs-color-purple-10: #F1ECFF;
+$gs-color-purple-70: #6a3fc8;
+$gs-color-purple-60: #8251f4;
+$gs-color-purple-50: #a078fb;
+$gs-color-purple-40: #bea3fd;
+$gs-color-purple-30: #d8c8ff;
+$gs-color-purple-20: #e4daff;
+$gs-color-purple-10: #f1ecff;
 
 // Yellow
 $gs-color-yellow-100: #927302;
-$gs-color-yellow-90: #BE9103;
-$gs-color-yellow-80: #D6A201;
-$gs-color-yellow-70: #EAB308;
-$gs-color-yellow-60: #F9C74F;
-$gs-color-yellow-50: #FFD164;
-$gs-color-yellow-40: #FBDD95;
-$gs-color-yellow-30: #FDE9B9;
-$gs-color-yellow-20: #FFEEC7;
-$gs-color-yellow-10: #FFF6D7;
+$gs-color-yellow-90: #be9103;
+$gs-color-yellow-80: #d6a201;
+$gs-color-yellow-70: #eab308;
+$gs-color-yellow-60: #f9c74f;
+$gs-color-yellow-50: #ffd164;
+$gs-color-yellow-40: #fbdd95;
+$gs-color-yellow-30: #fde9b9;
+$gs-color-yellow-20: #ffeec7;
+$gs-color-yellow-10: #fff6d7;
 
 // Vivid Blue
-$gs-color-vivid-blue-100: #072E63;
-$gs-color-vivid-blue-90: #0F4082;
-$gs-color-vivid-blue-80: #065CD1;
-$gs-color-vivid-blue-70: #0068F4;
-$gs-color-vivid-blue-60: #227DF8;
-$gs-color-vivid-blue-50: #4490F6;
-$gs-color-vivid-blue-40: #5BA1FF;
-$gs-color-vivid-blue-30: #7CB4FF;
-$gs-color-vivid-blue-20: #B2D3FF;
-$gs-color-vivid-blue-10: #E5F0FE;
+$gs-color-vivid-blue-100: #072e63;
+$gs-color-vivid-blue-90: #0f4082;
+$gs-color-vivid-blue-80: #065cd1;
+$gs-color-vivid-blue-70: #0068f4;
+$gs-color-vivid-blue-60: #227df8;
+$gs-color-vivid-blue-50: #4490f6;
+$gs-color-vivid-blue-40: #5ba1ff;
+$gs-color-vivid-blue-30: #7cb4ff;
+$gs-color-vivid-blue-20: #b2d3ff;
+$gs-color-vivid-blue-10: #e5f0fe;
 
 // Primary colors
-$gs-color-accent: $gs-color-blue-70; 
-$gs-color-light: $gs-color-grey-00; 
+$gs-color-accent: $gs-color-blue-70;
+$gs-color-light: $gs-color-grey-00;
 $gs-color-dark: $gs-color-grey-90;
