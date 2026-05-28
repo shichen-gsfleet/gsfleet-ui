@@ -363,8 +363,9 @@ const SEVERITY_STYLES = [
                         }">
                             {{ s.sample }}
                         </p>
-                        <span class="typo-style-note">{{ s.size }}px · {{ s.weight >= 600 ? "SemiBold" : "Regular"
-                            }}</span>
+                        <span class="typo-style-note">
+                            {{ s.size }}px · {{ s.weight >= 600 ? "SemiBold" : "Regular" }}
+                        </span>
                     </div>
                 </div>
             </div>
@@ -385,7 +386,7 @@ const SEVERITY_STYLES = [
                         </p>
                         <span class="typo-style-note typo-style-note--color" :style="{ color: s.color }">{{
                             s.color
-                            }}</span>
+                        }}</span>
                     </div>
                 </div>
             </div>

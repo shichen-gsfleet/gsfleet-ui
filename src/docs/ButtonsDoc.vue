@@ -1,9 +1,63 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import Button from "../components/Button.vue";
 import Icon from "../components/Icon.vue";
+import Sandbox, { type SandboxControl } from "../components/Sandbox.vue";
+import { allIconNames } from "../components/icons";
 
 type Variant = "primary" | "secondary" | "tertiary" | "quiet" | "danger";
 type Size = "xl" | "md" | "sm" | "xs";
+
+/* ── Sandbox config ────────────────────────────────────────── */
+const buttonControls: SandboxControl[] = [
+  {
+    name: "variant",
+    type: "select",
+    default: "primary",
+    options: ["primary", "secondary", "tertiary", "quiet", "danger"],
+  },
+  {
+    name: "size",
+    type: "segmented",
+    default: "md",
+    options: ["xl", "md", "sm", "xs"],
+  },
+  { name: "label", type: "text", default: "Click me", slot: true },
+  { name: "iconLeft", type: "checkbox", default: false, label: "icon-left slot", showIf: (s) => !s.iconOnly },
+  { name: "iconRight", type: "checkbox", default: false, label: "icon-right slot", showIf: (s) => !s.iconOnly },
+  { name: "iconOnly", type: "checkbox", default: false, label: "icon-only" },
+  { name: "disabled", type: "checkbox", default: false },
+  {
+    name: "iconName",
+    type: "select",
+    default: "available",
+    options: allIconNames as unknown as string[],
+    showIf: (s) => Boolean(s.iconLeft || s.iconRight || s.iconOnly),
+  },
+];
+
+function iconPx(size: string) {
+  return size === "xl" ? 24 : 16;
+}
+
+function buildButtonCode(s: Record<string, any>) {
+  const attrs: string[] = [];
+  if (s.variant !== "primary") attrs.push(`variant="${s.variant}"`);
+  if (s.size !== "md") attrs.push(`size="${s.size}"`);
+  if (s.iconOnly) attrs.push(`:icon-only="true"`);
+  if (s.disabled) attrs.push("disabled");
+  if (s.iconOnly) attrs.push(`aria-label="${s.label || "action"}"`);
+  const attrStr = attrs.length ? " " + attrs.join(" ") : "";
+  const iconTag = `<Icon name="${s.iconName}" size="${iconPx(s.size)}" />`;
+
+  if (s.iconOnly) return `<Button${attrStr}>\n  ${iconTag}\n</Button>`;
+
+  const lines: string[] = [];
+  if (s.iconLeft) lines.push(`  <template #icon-left>${iconTag}</template>`);
+  lines.push(`  ${s.label || ""}`);
+  if (s.iconRight) lines.push(`  <template #icon-right>${iconTag}</template>`);
+  return `<Button${attrStr}>\n${lines.join("\n")}\n</Button>`;
+}
 
 const VARIANTS: { name: Variant; label: string; description: string }[] = [
   { name: "primary", label: "Primary", description: "Main call-to-action. Use once per screen." },
@@ -83,6 +137,34 @@ const TOKEN_GROUPS = [
       <h1 class="doc-h1">Button</h1>
       <p class="doc-lead">5 variants · 4 sizes · 5 states · icon support</p>
     </div>
+
+    <!-- ── 0. Sandbox ─────────────────────────────────────────── -->
+    <section class="doc-section">
+      <div class="group-header">
+        <h2 class="doc-h2">Sandbox</h2>
+      </div>
+      <p class="doc-body">
+        Tweak props live and copy the generated template.
+      </p>
+      <Sandbox component="Button" :controls="buttonControls">
+        <template #preview="{ state }">
+          <Button :variant="(state.variant as Variant)" :size="(state.size as Size)" :icon-only="!!state.iconOnly"
+            :disabled="!!state.disabled" :aria-label="state.iconOnly ? (state.label as string) || 'action' : undefined">
+            <template v-if="state.iconLeft && !state.iconOnly" #icon-left>
+              <Icon :name="(state.iconName as any)" :size="iconPx(state.size as string)" />
+            </template>
+            <template v-if="state.iconOnly">
+              <Icon :name="(state.iconName as any)" :size="iconPx(state.size as string)" />
+            </template>
+            <template v-else>{{ state.label }}</template>
+            <template v-if="state.iconRight && !state.iconOnly" #icon-right>
+              <Icon :name="(state.iconName as any)" :size="iconPx(state.size as string)" />
+            </template>
+          </Button>
+        </template>
+        <template #code="{ state }">{{ buildButtonCode(state) }}</template>
+      </Sandbox>
+    </section>
 
     <!-- ── 1. States × Variants ───────────────────────────────── -->
     <section class="doc-section">

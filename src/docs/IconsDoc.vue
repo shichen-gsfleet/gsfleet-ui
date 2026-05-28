@@ -3,6 +3,47 @@ import { ref } from "vue";
 import Icon from "../components/Icon.vue";
 import { iconCategories, allIconNames } from "../components/icons";
 import type { IconName } from "../components/icons";
+import Sandbox, { type SandboxControl } from "../components/Sandbox.vue";
+
+const iconControls: SandboxControl[] = [
+    {
+        name: "name",
+        type: "select",
+        default: "check",
+        options: allIconNames as unknown as string[],
+    },
+    {
+        name: "size",
+        type: "segmented",
+        default: "24",
+        options: [
+            { value: "16", label: "16" },
+            { value: "24", label: "24" },
+            { value: "32", label: "32" },
+            { value: "48", label: "48" },
+        ],
+    },
+    {
+        name: "color",
+        type: "select",
+        default: "inherit",
+        options: [
+            { value: "inherit", label: "inherit" },
+            { value: "#010028", label: "grey-100" },
+            { value: "#5d6065", label: "grey-70" },
+            { value: "#1e90d6", label: "blue-60" },
+            { value: "#dc2626", label: "red-60" },
+            { value: "#16a34a", label: "green-60" },
+        ],
+    },
+];
+
+function buildIconCode(s: Record<string, any>) {
+    const attrs: string[] = [`name="${s.name}"`];
+    if (s.size !== "24") attrs.push(`:size="${s.size}"`);
+    if (s.color !== "inherit") attrs.push(`:style="{ color: '${s.color}' }"`);
+    return `<Icon ${attrs.join(" ")} />`;
+}
 
 const groupDescriptions: Record<string, string> = {
     Status: "Driver activity and availability indicators.",
@@ -71,6 +112,21 @@ const usageExamples = [
                 24 px (sm) · 16 px (xs)
             </p>
         </div>
+
+        <!-- Sandbox -->
+        <section class="doc-section">
+            <div class="group-header">
+                <h2 class="doc-h2">Sandbox</h2>
+            </div>
+            <p class="doc-body">Pick an icon, size, and color — then copy the snippet.</p>
+            <Sandbox component="Icon" :controls="iconControls">
+                <template #preview="{ state }">
+                    <Icon :name="(state.name as IconName)" :size="Number(state.size)"
+                        :style="state.color !== 'inherit' ? { color: state.color as string } : {}" />
+                </template>
+                <template #code="{ state }">{{ buildIconCode(state) }}</template>
+            </Sandbox>
+        </section>
 
         <!-- Sizes -->
         <section class="doc-section">

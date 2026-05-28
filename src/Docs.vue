@@ -1,5 +1,76 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from "vue-router";
+import { RouterLink, RouterView, useRoute } from "vue-router";
+import { ref, watch, nextTick, onMounted, onUnmounted } from "vue";
+
+interface TocItem {
+  id: string;
+  text: string;
+}
+
+const route = useRoute();
+const tocItems = ref<TocItem[]>([]);
+const activeId = ref<string>("");
+
+let sectionIds: string[] = [];
+// Header is 56px tall; treat anything within 80px below it as "active"
+const SCROLL_OFFSET = 56 + 24;
+
+function updateActiveFromScroll() {
+  if (!sectionIds.length) return;
+
+  let active = sectionIds[0];
+  for (const id of sectionIds) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (el.getBoundingClientRect().top <= SCROLL_OFFSET) {
+      active = id;
+    }
+  }
+  activeId.value = active;
+}
+
+async function buildToc() {
+  await nextTick();
+  await nextTick();
+
+  const main = document.querySelector(".doc-main");
+  if (!main) return;
+
+  const headings = main.querySelectorAll<HTMLElement>("h2.doc-h2");
+  const items: TocItem[] = [];
+
+  headings.forEach((heading, index) => {
+    const section = heading.closest<HTMLElement>("section.doc-section");
+    const text = heading.textContent?.trim() || `Section ${index + 1}`;
+    const id = `toc-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
+    const target = section ?? heading;
+    target.id = id;
+    items.push({ id, text });
+  });
+
+  tocItems.value = items;
+  sectionIds = items.map((i) => i.id);
+  activeId.value = items[0]?.id ?? "";
+
+  updateActiveFromScroll();
+}
+
+function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // Offset scroll to account for the sticky header
+  const y = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+  window.scrollTo({ top: y, behavior: "smooth" });
+}
+
+watch(() => route.path, buildToc);
+onMounted(() => {
+  window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
+  buildToc();
+});
+onUnmounted(() => {
+  window.removeEventListener("scroll", updateActiveFromScroll);
+});
 </script>
 
 <template>
@@ -43,6 +114,17 @@ import { RouterLink, RouterView } from "vue-router";
           <RouterView />
         </main>
       </div>
+
+      <!-- ── On-this-page TOC ──────────────────────────────── -->
+      <aside class="doc-toc" v-if="tocItems.length > 0">
+        <p class="doc-toc__label">On this page</p>
+        <nav>
+          <a v-for="item in tocItems" :key="item.id" :class="['doc-toc__item', { active: activeId === item.id }]"
+            href="#" @click.prevent="scrollToSection(item.id)">
+            {{ item.text }}
+          </a>
+        </nav>
+      </aside>
     </div>
   </div>
 </template>
@@ -204,6 +286,61 @@ import { RouterLink, RouterView } from "vue-router";
   }
 }
 
+/* ── TOC ──────────────────────────────────────────────────────── */
+.doc-toc {
+  width: 200px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  padding: 24px 0;
+  border-left: 1px solid $gs-color-grey-20;
+  overflow-y: auto;
+}
+
+.doc-toc__label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: $gs-color-grey-50;
+  margin: 0 0 8px;
+  padding: 0 16px 6px;
+}
+
+.doc-toc__item {
+  display: block;
+  padding: 6px 16px;
+  font-size: 13px;
+  color: $gs-color-grey-60;
+  text-decoration: none;
+  transition:
+    color 100ms,
+    background 100ms;
+  position: relative;
+
+  &:hover {
+    color: $gs-color-grey-90;
+    background: $gs-color-grey-05;
+  }
+
+  &.active {
+    color: $gs-color-blue-70;
+    font-weight: 500;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: $gs-color-blue-70;
+      border-radius: 1px;
+    }
+  }
+}
+
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .doc-main {
@@ -211,6 +348,10 @@ import { RouterLink, RouterView } from "vue-router";
   }
 
   .doc-sidebar {
+    display: none;
+  }
+
+  .doc-toc {
     display: none;
   }
 
