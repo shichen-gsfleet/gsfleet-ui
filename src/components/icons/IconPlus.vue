@@ -1,5 +1,5 @@
 <template>
-    <svg width="16" height="16" viewBox="2174 205 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M2191 215.143H2184.14V222H2181.86V215.143H2175V212.857H2181.86V206H2184.14V212.857H2191V215.143Z" fill="currentColor"/>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor" />
     </svg>
 </template>

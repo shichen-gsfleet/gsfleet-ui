@@ -46,10 +46,10 @@ function buildIconCode(s: Record<string, any>) {
 }
 
 const groupDescriptions: Record<string, string> = {
-    Status: "Driver activity and availability indicators.",
     Arrows: "Navigation and directional cues.",
     Alerts: "Status and feedback indicators.",
     System: "UI controls, actions, and domain-specific symbols.",
+    Status: "Driver activity and availability indicators.",
 };
 
 const copiedName = ref<IconName | null>(null);

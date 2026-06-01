@@ -1,5 +1,0 @@
-<template>
-    <svg width="16" height="16" viewBox="1504 285 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M1515 286C1509.48 286 1505 290.48 1505 296C1505 301.52 1509.48 306 1515 306C1520.52 306 1525 301.52 1525 296C1525 290.48 1520.52 286 1515 286ZM1520 297H1516V301H1514V297H1510V295H1514V291H1516V295H1520V297Z" fill="currentColor"/>
-    </svg>
-</template>

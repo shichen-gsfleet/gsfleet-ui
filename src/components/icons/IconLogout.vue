@@ -1,5 +1,7 @@
 <template>
-    <svg width="16" height="16" viewBox="1599 285 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M1615.56 291.556L1613.99 293.122L1615.74 294.889H1606.67V297.111H1615.74L1613.99 298.867L1615.56 300.444L1620 296L1615.56 291.556ZM1602.22 288.222H1610V286H1602.22C1601 286 1600 287 1600 288.222V303.778C1600 305 1601 306 1602.22 306H1610V303.778H1602.22V288.222Z" fill="currentColor"/>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+            d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"
+            fill="currentColor" />
     </svg>
 </template>

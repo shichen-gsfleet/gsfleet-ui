@@ -239,20 +239,27 @@ const TOKEN_GROUPS = [
       <div class="icon-variant-group">
         <span class="icon-group-label">ICON LEFT</span>
         <div class="icon-group-row">
-          <Button><template #icon-left>
-              <Icon name="available" size="16" />
-            </template>Create</Button>
-          <Button variant="secondary"><template #icon-left>
-              <Icon name="driving" size="16" />
-            </template>Cancel</Button>
-          <Button variant="tertiary"><template #icon-left>
-              <Icon name="work" size="16" />
+          <Button>
+            <template #icon-left>
+              <Icon name="plus" size="16" />
+            </template>Create
+          </Button>
+          <Button variant="secondary">
+            <template #icon-left>
+              <Icon name="close" size="16" />
+            </template>Cancel
+          </Button>
+          <Button variant="tertiary">
+            <template #icon-left>
+              <Icon name="open" size="16" />
             </template>Export</Button>
-          <Button variant="quiet"><template #icon-left>
-              <Icon name="rest" size="16" />
+          <Button variant="quiet">
+            <template #icon-left>
+              <Icon name="download" size="16" />
             </template>Download</Button>
-          <Button variant="danger"><template #icon-left>
-              <Icon name="unknown" size="16" />
+          <Button variant="danger">
+            <template #icon-left>
+              <Icon name="minus" size="16" />
             </template>Delete</Button>
         </div>
       </div>
@@ -260,18 +267,26 @@ const TOKEN_GROUPS = [
       <div class="icon-variant-group">
         <span class="icon-group-label">ICON RIGHT</span>
         <div class="icon-group-row">
-          <Button><template #icon-right>
-              <Icon name="driving" size="16" />
-            </template>Continue</Button>
-          <Button variant="secondary"><template #icon-right>
-              <Icon name="available" size="16" />
-            </template>Back</Button>
-          <Button variant="tertiary"><template #icon-right>
+          <Button>
+            <template #icon-right>
+              <Icon name="arrow-right" size="16" />
+            </template>Continue
+          </Button>
+          <Button variant="secondary">
+            <template #icon-right>
+              <Icon name="arrow-right" size="16" />
+            </template>Back
+          </Button>
+          <Button variant="tertiary">
+            <template #icon-right>
               <Icon name="work" size="16" />
-            </template>More Options</Button>
-          <Button variant="danger"><template #icon-right>
+            </template>More Options
+          </Button>
+          <Button variant="danger">
+            <template #icon-right>
               <Icon name="unknown" size="16" />
-            </template>Remove</Button>
+            </template>Remove
+          </Button>
         </div>
       </div>
 
@@ -280,25 +295,25 @@ const TOKEN_GROUPS = [
         <div class="icon-group-row">
           <Button>
             <template #icon-left>
-              <Icon name="available" size="16" />
+              <Icon name="plus" size="16" />
             </template>
             Add Item
             <template #icon-right>
-              <Icon name="driving" size="16" />
+              <Icon name="arrow-right" size="16" />
             </template>
           </Button>
           <Button variant="tertiary">
             <template #icon-left>
-              <Icon name="work" size="16" />
+              <Icon name="download" size="16" />
             </template>
             Export All
             <template #icon-right>
-              <Icon name="rest" size="16" />
+              <Icon name="arrow-right" size="16" />
             </template>
           </Button>
           <Button variant="danger">
             <template #icon-left>
-              <Icon name="unknown" size="16" />
+              <Icon name="minus" size="16" />
             </template>
             Delete All
             <template #icon-right>
@@ -311,21 +326,21 @@ const TOKEN_GROUPS = [
       <div class="icon-variant-group">
         <span class="icon-group-label">ICON ONLY</span>
         <div class="icon-group-row">
-          <Button :icon-only="true" aria-label="Create"><template>
-              <Icon name="available" size="16" />
-            </template></Button>
-          <Button variant="secondary" :icon-only="true" aria-label="Cancel"><template>
-              <Icon name="driving" size="16" />
-            </template></Button>
-          <Button variant="tertiary" :icon-only="true" aria-label="Export"><template>
-              <Icon name="work" size="16" />
-            </template></Button>
-          <Button variant="quiet" :icon-only="true" aria-label="Download"><template>
-              <Icon name="rest" size="16" />
-            </template></Button>
-          <Button variant="danger" :icon-only="true" aria-label="Delete"><template>
-              <Icon name="unknown" size="16" />
-            </template></Button>
+          <Button :icon-only="true" aria-label="Create">
+            <Icon name="plus" :size="16" />
+          </Button>
+          <Button variant="secondary" :icon-only="true" aria-label="Cancel">
+            <Icon name="close" :size="16" />
+          </Button>
+          <Button variant="tertiary" :icon-only="true" aria-label="Export">
+            <Icon name="open" :size="16" />
+          </Button>
+          <Button variant="quiet" :icon-only="true" aria-label="Download">
+            <Icon name="download" :size="16" />
+          </Button>
+          <Button variant="danger" :icon-only="true" aria-label="Delete">
+            <Icon name="minus" :size="16" />
+          </Button>
         </div>
       </div>
 
@@ -334,9 +349,7 @@ const TOKEN_GROUPS = [
         <div class="icon-group-row icon-group-row--sizes">
           <div v-for="s in SIZES" :key="s.name" class="icon-size-item">
             <Button :size="s.name" :icon-only="true" :aria-label="s.name">
-              <template>
-                <Icon name="available" :size="s.name === 'xl' ? 24 : 16" />
-              </template>
+              <Icon name="plus" :size="s.name === 'xl' ? 24 : 16" />
             </Button>
             <span class="size-btn-label">{{ s.name.toUpperCase() }} — {{ s.px }}px</span>
           </div>
@@ -348,9 +361,7 @@ const TOKEN_GROUPS = [
         <div class="icon-group-row icon-group-row--sizes">
           <div v-for="s in SIZES" :key="s.name" class="icon-size-item">
             <Button variant="quiet" :size="s.name" :icon-only="true" :aria-label="s.name">
-              <template>
-                <Icon name="available" :size="s.name === 'xl' ? 24 : 16" />
-              </template>
+              <Icon name="plus" :size="s.name === 'xl' ? 24 : 16" />
             </Button>
             <span class="size-btn-label">{{ s.name.toUpperCase() }} — {{ s.px }}px</span>
           </div>

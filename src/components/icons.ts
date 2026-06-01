@@ -6,64 +6,51 @@ import IconWork from "./icons/IconWork.vue";
 
 import IconArrowLeft from "./icons/IconArrowLeft.vue";
 import IconArrowRight from "./icons/IconArrowRight.vue";
-import IconArrowUp from "./icons/IconArrowUp.vue";
-import IconArrowDown from "./icons/IconArrowDown.vue";
+import IconSwitcher from "./icons/IconSwitcher.vue";
 import IconChevronLeft from "./icons/IconChevronLeft.vue";
 import IconChevronRight from "./icons/IconChevronRight.vue";
 import IconChevronUp from "./icons/IconChevronUp.vue";
 import IconChevronDown from "./icons/IconChevronDown.vue";
-import IconChevronsLeft from "./icons/IconChevronsLeft.vue";
-import IconChevronsRight from "./icons/IconChevronsRight.vue";
-import IconCaretUp from "./icons/IconCaretUp.vue";
-import IconCaretDown from "./icons/IconCaretDown.vue";
-
-import IconHelpCircle from "./icons/IconHelpCircle.vue";
-import IconCheckCircle from "./icons/IconCheckCircle.vue";
-import IconInfoCircle from "./icons/IconInfoCircle.vue";
-import IconWarningTriangle from "./icons/IconWarningTriangle.vue";
-import IconDot from "./icons/IconDot.vue";
-
-import IconMenu from "./icons/IconMenu.vue";
+import IconChevronDoubleLeft from "./icons/IconChevronDoubleLeft.vue";
+import IconChevronDoubleRight from "./icons/IconChevronDoubleRight.vue";
+import IconHelpFilled from "./icons/IconHelpFilled.vue";
+import IconHelp from "./icons/IconHelp.vue";
+import IconSuccess from "./icons/IconSuccess.vue";
+import IconInfo from "./icons/IconInfo.vue";
+import IconWarning from "./icons/IconWarning.vue";
+import IconError from "./icons/IconError.vue";
 import IconSearch from "./icons/IconSearch.vue";
 import IconCalendar from "./icons/IconCalendar.vue";
 import IconFilter from "./icons/IconFilter.vue";
-import IconDownload from "./icons/IconDownload.vue";
-import IconMoreVertical from "./icons/IconMoreVertical.vue";
-import IconClock from "./icons/IconClock.vue";
+import IconExport from "./icons/IconExport.vue";
+import IconOptional from "./icons/IconOptional.vue";
+import IconTime from "./icons/IconTime.vue";
 import IconMinus from "./icons/IconMinus.vue";
 import IconPlus from "./icons/IconPlus.vue";
-import IconSort from "./icons/IconSort.vue";
+import IconSorting from "./icons/IconSorting.vue";
 import IconClose from "./icons/IconClose.vue";
-import IconPlusCircle from "./icons/IconPlusCircle.vue";
+import IconPlusFilled from "./icons/IconPlusFilled.vue";
 import IconLogout from "./icons/IconLogout.vue";
 import IconCheck from "./icons/IconCheck.vue";
 import IconSend from "./icons/IconSend.vue";
-import IconExternalLink from "./icons/IconExternalLink.vue";
-import IconCheckBadge from "./icons/IconCheckBadge.vue";
-import IconBook from "./icons/IconBook.vue";
-import IconHome from "./icons/IconHome.vue";
-import IconImage from "./icons/IconImage.vue";
-import IconCamera from "./icons/IconCamera.vue";
-import IconSettings from "./icons/IconSettings.vue";
+import IconOpen from "./icons/IconOpen.vue";
+import IconCompany from "./icons/IconCompany.vue";
 import IconPackage from "./icons/IconPackage.vue";
+import IconSettings from "./icons/IconSettings.vue";
+import IconMap from "./icons/IconMap.vue";
 import IconUsers from "./icons/IconUsers.vue";
-import IconMapPin from "./icons/IconMapPin.vue";
+import IconUser from "./icons/IconUser.vue";
+import IconLocation from "./icons/IconLocation.vue";
 import IconBell from "./icons/IconBell.vue";
-import IconScatter from "./icons/IconScatter.vue";
-import IconLayout from "./icons/IconLayout.vue";
-import IconGrid from "./icons/IconGrid.vue";
 import IconTruck from "./icons/IconTruck.vue";
-import IconExpand from "./icons/IconExpand.vue";
-import IconParking from "./icons/IconParking.vue";
-import IconLock from "./icons/IconLock.vue";
-import IconEye from "./icons/IconEye.vue";
-import IconClipboard from "./icons/IconClipboard.vue";
-import IconVideo from "./icons/IconVideo.vue";
-import IconAlignCenter from "./icons/IconAlignCenter.vue";
+import IconParked from "./icons/IconParked.vue";
 import IconCar from "./icons/IconCar.vue";
-import IconRoute from "./icons/IconRoute.vue";
-import IconTools from "./icons/IconTools.vue";
-import IconMerge from "./icons/IconMerge.vue";
+import IconTrip from "./icons/IconTrip.vue";
+import IconPartner from "./icons/IconPartner.vue";
+import IconDevices from "./icons/IconDevices.vue";
+import IconInsight from "./icons/IconInsight.vue";
+import IconHome from "./icons/IconHome.vue";
+import IconPlaceholder from "./icons/IconPlaceholder.vue";
 
 export const iconMap = {
   // Status
@@ -76,66 +63,55 @@ export const iconMap = {
   // Arrows
   "arrow-left": IconArrowLeft,
   "arrow-right": IconArrowRight,
-  "arrow-up": IconArrowUp,
-  "arrow-down": IconArrowDown,
   "chevron-left": IconChevronLeft,
   "chevron-right": IconChevronRight,
   "chevron-up": IconChevronUp,
   "chevron-down": IconChevronDown,
-  "chevrons-left": IconChevronsLeft,
-  "chevrons-right": IconChevronsRight,
-  "caret-up": IconCaretUp,
-  "caret-down": IconCaretDown,
+  "chevron-double-left": IconChevronDoubleLeft,
+  "chevron-double-right": IconChevronDoubleRight,
+  switcher: IconSwitcher,
 
   // Alerts
-  "help-circle": IconHelpCircle,
-  "check-circle": IconCheckCircle,
-  "info-circle": IconInfoCircle,
-  "warning-triangle": IconWarningTriangle,
-  dot: IconDot,
+  "help-filled": IconHelpFilled,
+  help: IconHelp,
+  success: IconSuccess,
+  info: IconInfo,
+  warning: IconWarning,
+  error: IconError,
 
   // System
-  menu: IconMenu,
   search: IconSearch,
   calendar: IconCalendar,
   filter: IconFilter,
-  download: IconDownload,
-  "more-vertical": IconMoreVertical,
-  clock: IconClock,
+  export: IconExport,
+  optional: IconOptional,
+  time: IconTime,
   minus: IconMinus,
   plus: IconPlus,
-  sort: IconSort,
+  sorting: IconSorting,
   close: IconClose,
-  "plus-circle": IconPlusCircle,
+  "plus-filled": IconPlusFilled,
   logout: IconLogout,
   check: IconCheck,
   send: IconSend,
-  "external-link": IconExternalLink,
-  "check-badge": IconCheckBadge,
-  book: IconBook,
-  home: IconHome,
-  image: IconImage,
-  camera: IconCamera,
-  settings: IconSettings,
+  open: IconOpen,
+  company: IconCompany,
   package: IconPackage,
+  settings: IconSettings,
+  map: IconMap,
   users: IconUsers,
-  "map-pin": IconMapPin,
+  user: IconUser,
+  location: IconLocation,
   bell: IconBell,
-  scatter: IconScatter,
-  layout: IconLayout,
-  grid: IconGrid,
   truck: IconTruck,
-  expand: IconExpand,
-  parking: IconParking,
-  lock: IconLock,
-  eye: IconEye,
-  clipboard: IconClipboard,
-  video: IconVideo,
-  "align-center": IconAlignCenter,
+  parked: IconParked,
   car: IconCar,
-  route: IconRoute,
-  tools: IconTools,
-  merge: IconMerge,
+  trip: IconTrip,
+  partner: IconPartner,
+  devices: IconDevices,
+  insight: IconInsight,
+  home: IconHome,
+  placeholder: IconPlaceholder,
 } as const;
 
 export type IconName = keyof typeof iconMap;
@@ -145,60 +121,48 @@ export const iconCategories: Record<string, IconName[]> = {
   Arrows: [
     "arrow-left",
     "arrow-right",
-    "arrow-up",
-    "arrow-down",
     "chevron-left",
     "chevron-right",
     "chevron-up",
     "chevron-down",
-    "chevrons-left",
-    "chevrons-right",
-    "caret-up",
-    "caret-down",
+    "chevron-double-left",
+    "chevron-double-right",
+    "switcher",
   ],
-  Alerts: ["help-circle", "check-circle", "info-circle", "warning-triangle", "dot"],
+  Alerts: ["help", "help-filled", "success", "info", "warning", "error"],
   System: [
-    "menu",
-    "search",
-    "calendar",
-    "filter",
-    "download",
-    "more-vertical",
-    "clock",
-    "minus",
-    "plus",
-    "sort",
     "close",
-    "plus-circle",
-    "logout",
+    "search",
     "check",
-    "send",
-    "external-link",
-    "check-badge",
-    "book",
-    "home",
-    "image",
-    "camera",
+    "plus",
+    "plus-filled",
+    "minus",
+    "sorting",
+    "filter",
+    "optional",
     "settings",
-    "package",
+    "export",
+    "logout",
+    "open",
+    "send",
+    "calendar",
+    "time",
+    "home",
+    "user",
     "users",
-    "map-pin",
+    "company",
+    "partner",
     "bell",
-    "scatter",
-    "layout",
-    "grid",
-    "truck",
-    "expand",
-    "parking",
-    "lock",
-    "eye",
-    "clipboard",
-    "video",
-    "align-center",
+    "map",
+    "location",
+    "trip",
+    "insight",
+    "parked",
     "car",
-    "route",
-    "tools",
-    "merge",
+    "truck",
+    "devices",
+    "package",
+    "placeholder",
   ],
 };
 
