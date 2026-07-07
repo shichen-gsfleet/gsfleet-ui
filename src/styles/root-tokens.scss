@@ -125,4 +125,46 @@
   --gs-color-vivid-blue-30: #{$gs-color-vivid-blue-30};
   --gs-color-vivid-blue-20: #{$gs-color-vivid-blue-20};
   --gs-color-vivid-blue-10: #{$gs-color-vivid-blue-10};
+
+  // Status icon tokens — light theme
+  --gs-icon-status-engine-off-ring: #{$gs-color-grey-70};           // outer circle fill
+  --gs-icon-status-engine-off-fill: #{$gs-color-grey-30};           // half-fill path
+  --gs-icon-status-unknown-fill: #{$gs-color-grey-30};              // circle fill
+  --gs-icon-status-moving-accent: #{$gs-color-green-60};            // bright arrow
+  --gs-icon-status-moving-base: #{$gs-color-green-10};              // light arrow
+  --gs-icon-status-moving-deep: #{$gs-color-green-90};              // dark green ring
+  --gs-icon-status-moving-mid: #{$gs-color-green-40};               // medium green
+  --gs-icon-status-idling-bg: #{$gs-color-blue-90};                 // blue half / bg
+  --gs-icon-status-idling-light: #{$gs-color-grey-00};                           // white half in split icon
+  --gs-icon-status-idling-tint: #{$gs-color-blue-10};               // very light blue tint
+  --gs-icon-status-idling-mid: #{$gs-color-blue-30};                // medium blue tint
+  --gs-icon-status-marker-ring: #{$gs-color-grey-00};                            // outer ring of all markers
+  --gs-icon-status-marker-unknown-outer: #{$gs-color-grey-60};      // unknown marker outer fill
+  --gs-icon-status-marker-unknown-inner: #{$gs-color-grey-30};      // unknown marker inner fill
+  --gs-icon-status-marker-engine-off-fill: #{$gs-color-grey-80};    // engine-off marker ring
+  --gs-icon-status-marker-engine-off-mid: #{$gs-color-grey-40};     // engine-off marker inner ring
+  --gs-icon-status-marker-engine-off-light: #{$gs-color-grey-10};   // engine-off marker half-fill
+  --gs-icon-status-group-outer: #{$gs-color-grey-80};               // group icon outer circle
+}
+
+[data-theme="dk"] {
+  // Status icon tokens — dark theme overrides
+  --gs-icon-status-engine-off-ring: #{$gs-color-grey-70};           // outer circle fill
+  --gs-icon-status-engine-off-fill: #{$gs-color-grey-30};           // half-fill path
+  --gs-icon-status-unknown-fill: #{$gs-color-grey-30};              // circle fill
+  --gs-icon-status-moving-accent: #{$gs-color-orange-40};            // bright arrow
+  --gs-icon-status-moving-base: #{$gs-color-orange-10};              // light arrow
+  --gs-icon-status-moving-deep: #{$gs-color-orange-90};              // dark orange ring
+  --gs-icon-status-moving-mid: #{$gs-color-orange-40};               // medium orange
+  --gs-icon-status-idling-bg: #{$gs-color-purple-70};                 // blue half / bg
+  --gs-icon-status-idling-light: #{$gs-color-purple-10};                           // white half in split icon
+  --gs-icon-status-idling-tint: #{$gs-color-purple-10};               // very light blue tint
+  --gs-icon-status-idling-mid: #{$gs-color-purple-50};                // medium blue tint
+  --gs-icon-status-marker-ring: #{$gs-color-grey-00};                            // outer ring of all markers
+  --gs-icon-status-marker-unknown-outer: #{$gs-color-grey-60};      // unknown marker outer fill
+  --gs-icon-status-marker-unknown-inner: #{$gs-color-grey-30};      // unknown marker inner fill
+  --gs-icon-status-marker-engine-off-fill: #{$gs-color-grey-80};    // engine-off marker ring
+  --gs-icon-status-marker-engine-off-mid: #{$gs-color-grey-40};     // engine-off marker inner ring
+  --gs-icon-status-marker-engine-off-light: #{$gs-color-grey-10};   // engine-off marker half-fill
+  --gs-icon-status-group-outer: #{$gs-color-grey-80}; 
 }

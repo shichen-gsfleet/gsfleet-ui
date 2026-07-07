@@ -33,3 +33,18 @@ yarn dev
 ```sh
 yarn build
 ```
+
+## Adding an Icon
+
+1. Export the icon from Figma at a `0 0 24 24` viewBox (use `0 0 16 16` only if the icon is natively drawn that small — never leave the raw Figma canvas offset in `viewBox`).
+2. Save it as a new SFC under `src/components/icons/` (or `src/components/icons/themeIcons/` for icons that read color via CSS custom properties instead of `currentColor`), named `Icon<Name>.vue`:
+   ```vue
+   <template>
+     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+       <path d="..." fill="currentColor" />
+     </svg>
+   </template>
+   ```
+   Do not add `width`/`height` attributes — `Icon.vue` controls sizing.
+3. Register it in both `iconMap` and `iconCategories` in `src/components/icons.ts`. If a name is already used in another folder (e.g. a driver-status icon and an asset icon with the same concept), give the file a distinguishing name — don't rely solely on the import alias to disambiguate.
+4. Run `yarn format` and `yarn type-check` before committing.

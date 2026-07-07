@@ -4,6 +4,17 @@ import IconRest from "./icons/IconRest.vue";
 import IconUnknown from "./icons/IconUnknown.vue";
 import IconWork from "./icons/IconWork.vue";
 
+import IconEngineOff from "./icons/themeIcons/IconEngineOff.vue";
+import IconEngineOffMarker from "./icons/themeIcons/IconEngineOffMarker.vue";
+import IconEngineOnMarker from "./icons/themeIcons/IconEngineOnMarker.vue";
+import IconAssetGroup from "./icons/themeIcons/IconGroup.vue";
+import IconAssetIdling from "./icons/themeIcons/IconIdling.vue";
+import IconIdlingMarker from "./icons/themeIcons/IconIdlingMarker.vue";
+import IconAssetMoving from "./icons/themeIcons/IconMoving.vue";
+import IconMovingMarker from "./icons/themeIcons/IconMovingMarker.vue";
+import IconAssetUnknown from "./icons/themeIcons/IconAssetUnknown.vue";
+import IconUnknownMarker from "./icons/themeIcons/IconUnknownMarker.vue";
+
 import IconArrowLeft from "./icons/IconArrowLeft.vue";
 import IconArrowRight from "./icons/IconArrowRight.vue";
 import IconSwitcher from "./icons/IconSwitcher.vue";
@@ -53,12 +64,24 @@ import IconHome from "./icons/IconHome.vue";
 import IconPlaceholder from "./icons/IconPlaceholder.vue";
 
 export const iconMap = {
-  // Status
+  // Drivers
   available: IconAvailable,
   driving: IconDriving,
   rest: IconRest,
   unknown: IconUnknown,
   work: IconWork,
+
+  // Assets
+  "asset-engine-off": IconEngineOff,
+  "asset-engine-off-marker": IconEngineOffMarker,
+  "asset-engine-on-marker": IconEngineOnMarker,
+  "asset-group": IconAssetGroup,
+  "asset-idling": IconAssetIdling,
+  "asset-idling-marker": IconIdlingMarker,
+  "asset-moving": IconAssetMoving,
+  "asset-moving-marker": IconMovingMarker,
+  "asset-unknown": IconAssetUnknown,
+  "asset-unknown-marker": IconUnknownMarker,
 
   // Arrows
   "arrow-left": IconArrowLeft,
@@ -117,7 +140,19 @@ export const iconMap = {
 export type IconName = keyof typeof iconMap;
 
 export const iconCategories: Record<string, IconName[]> = {
-  Status: ["available", "driving", "rest", "unknown", "work"],
+  Drivers: ["available", "driving", "rest", "unknown", "work"],
+  Assets: [
+    "asset-engine-off",
+    "asset-engine-off-marker",
+    "asset-engine-on-marker",
+    "asset-group",
+    "asset-idling",
+    "asset-idling-marker",
+    "asset-moving",
+    "asset-moving-marker",
+    "asset-unknown",
+    "asset-unknown-marker",
+  ],
   Arrows: [
     "arrow-left",
     "arrow-right",
@@ -167,3 +202,20 @@ export const iconCategories: Record<string, IconName[]> = {
 };
 
 export const allIconNames: IconName[] = Object.keys(iconMap) as IconName[];
+
+if (import.meta.env.DEV) {
+  const categorized = new Set(Object.values(iconCategories).flat());
+  const uncategorized = allIconNames.filter((name) => !categorized.has(name));
+  if (uncategorized.length > 0) {
+    console.warn(
+      `[icons] In iconMap but missing from iconCategories: ${uncategorized.join(", ")}`,
+    );
+  }
+  for (const [category, names] of Object.entries(iconCategories)) {
+    for (const name of names) {
+      if (!(name in iconMap)) {
+        console.warn(`[icons] "${name}" in iconCategories.${category} is not in iconMap`);
+      }
+    }
+  }
+}

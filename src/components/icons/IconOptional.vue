@@ -1,10 +1,16 @@
 <template>
-    <svg width="16" height="16" viewBox="20 20 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M32 28C33.1 28 34 27.1 34 26C34 24.9 33.1 24 32 24C30.9 24 30 24.9 30 26C30 27.1 30.9 28 32 28Z"
-            fill="currentColor" />
-        <path d="M32 30C30.9 30 30 30.9 30 32C30 33.1 30.9 34 32 34C33.1 34 34 33.1 34 32C34 30.9 33.1 30 32 30Z"
-            fill="currentColor" />
-        <path d="M32 36C30.9 36 30 36.9 30 38C30 39.1 30.9 40 32 40C33.1 40 34 39.1 34 38C34 36.9 33.1 36 32 36Z"
-            fill="currentColor" />
-    </svg>
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M12 8C13.1 8 14 7.1 14 6C14 4.9 13.1 4 12 4C10.9 4 10 4.9 10 6C10 7.1 10.9 8 12 8Z"
+      fill="currentColor"
+    />
+    <path
+      d="M12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z"
+      fill="currentColor"
+    />
+    <path
+      d="M12 16C10.9 16 10 16.9 10 18C10 19.1 10.9 20 12 20C13.1 20 14 19.1 14 18C14 16.9 13.1 16 12 16Z"
+      fill="currentColor"
+    />
+  </svg>
 </template>

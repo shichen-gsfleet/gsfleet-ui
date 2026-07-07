@@ -49,7 +49,8 @@ const groupDescriptions: Record<string, string> = {
     Arrows: "Navigation and directional cues.",
     Alerts: "Status and feedback indicators.",
     System: "UI controls, actions, and domain-specific symbols.",
-    Status: "Driver activity and availability indicators.",
+    Drivers: "Driver activity and availability indicators.",
+    Assets: "Asset state and map-marker icons with themed colours.",
 };
 
 const copiedName = ref<IconName | null>(null);
