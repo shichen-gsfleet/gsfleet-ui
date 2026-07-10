@@ -106,6 +106,9 @@ onUnmounted(() => {
           <RouterLink to="/buttons" :class="['doc-sidebar__item']" active-class="active">
             Button
           </RouterLink>
+          <RouterLink to="/tags" :class="['doc-sidebar__item']" active-class="active">
+            Tag
+          </RouterLink>
         </div>
       </aside>
 
