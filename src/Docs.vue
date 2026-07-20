@@ -109,6 +109,18 @@ onUnmounted(() => {
           <RouterLink to="/tags" :class="['doc-sidebar__item']" active-class="active">
             Tag
           </RouterLink>
+          <RouterLink to="/checkbox" :class="['doc-sidebar__item']" active-class="active">
+            Checkbox
+          </RouterLink>
+          <RouterLink to="/radio-button" :class="['doc-sidebar__item']" active-class="active">
+            Radio Button
+          </RouterLink>
+          <RouterLink to="/toggle" :class="['doc-sidebar__item']" active-class="active">
+            Toggle
+          </RouterLink>
+          <RouterLink to="/form-elements" :class="['doc-sidebar__item']" active-class="active">
+            Form Elements
+          </RouterLink>
         </div>
       </aside>
 

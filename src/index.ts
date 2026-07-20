@@ -3,6 +3,16 @@ export { default as Button } from "./components/Button.vue";
 export type { ButtonSize, ButtonVariant } from "./components/Button.vue";
 export { default as Icon } from "./components/Icon.vue";
 export type { IconName } from "./components/Icon.vue";
+export { default as Tag } from "./components/Tag.vue";
+export type { TagSize, TagType } from "./components/Tag.vue";
+export { default as Checkbox } from "./components/Checkbox.vue";
+export { default as RadioButton } from "./components/RadioButton.vue";
+export { default as Toggle } from "./components/Toggle.vue";
+export type { ToggleSize } from "./components/Toggle.vue";
+export { default as Input } from "./components/Input.vue";
+export type { InputType } from "./components/Input.vue";
+export { default as Select } from "./components/Select.vue";
+export type { SelectOption } from "./components/Select.vue";
 
 // CSS custom properties (design tokens)
 import "./styles/root-tokens.scss";
