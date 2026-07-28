@@ -13,6 +13,8 @@ export { default as Input } from "./components/Input.vue";
 export type { InputType } from "./components/Input.vue";
 export { default as Select } from "./components/Select.vue";
 export type { SelectOption } from "./components/Select.vue";
+export { default as NotificationBubble } from "./components/NotificationBubble.vue";
+export type { NotificationBubbleVariant, NotificationBubbleSize } from "./components/NotificationBubble.vue";
 
 // CSS custom properties (design tokens)
 import "./styles/root-tokens.scss";

@@ -118,6 +118,9 @@ onUnmounted(() => {
           <RouterLink to="/toggle" :class="['doc-sidebar__item']" active-class="active">
             Toggle
           </RouterLink>
+          <RouterLink to="/notification-bubble" :class="['doc-sidebar__item']" active-class="active">
+            Notification Bubble
+          </RouterLink>
           <RouterLink to="/form-elements" :class="['doc-sidebar__item']" active-class="active">
             Form Elements
           </RouterLink>
