@@ -1,3 +1,7 @@
+<script lang="ts">
+export type { IconName } from "./icons";
+</script>
+
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
 import { iconMap, type IconName } from "./icons";
