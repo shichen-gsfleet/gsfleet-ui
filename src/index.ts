@@ -15,6 +15,10 @@ export { default as Select } from "./components/Select.vue";
 export type { SelectOption } from "./components/Select.vue";
 export { default as NotificationBubble } from "./components/NotificationBubble.vue";
 export type { NotificationBubbleVariant, NotificationBubbleSize } from "./components/NotificationBubble.vue";
+export { default as Breadcrumbs } from "./components/Breadcrumbs.vue";
+export type { BreadcrumbItem, BreadcrumbMeta } from "./components/Breadcrumbs.vue";
+export { useBreadcrumb } from "./components/useBreadcrumb";
+export type { BreadcrumbOverrideValue } from "./components/useBreadcrumb";
 
 // CSS custom properties (design tokens)
 import "./styles/root-tokens.scss";
