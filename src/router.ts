@@ -8,6 +8,7 @@ import RadioButtonDoc from "./docs/RadioButtonDoc.vue";
 import ToggleDoc from "./docs/ToggleDoc.vue";
 import NotificationBubbleDoc from "./docs/NotificationBubbleDoc.vue";
 import BreadcrumbsDoc from "./docs/BreadcrumbsDoc.vue";
+import TooltipDoc from "./docs/TooltipDoc.vue";
 import FormElementsDoc from "./docs/FormElementsDoc.vue";
 import TypographyDoc from "./docs/TypographyDoc.vue";
 
@@ -28,6 +29,7 @@ const routes = [
     meta: { breadcrumb: "Notification Bubble" },
   },
   { path: "/breadcrumbs", name: "breadcrumbs", component: BreadcrumbsDoc, meta: { breadcrumb: "Breadcrumbs" } },
+  { path: "/tooltip", name: "tooltip", component: TooltipDoc, meta: { breadcrumb: "Tooltip" } },
   { path: "/form-elements", name: "form-elements", component: FormElementsDoc, meta: { breadcrumb: "Form Elements" } },
 ];
 
