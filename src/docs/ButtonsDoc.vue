@@ -22,7 +22,7 @@ const buttonControls: SandboxControl[] = [
     default: "md",
     options: ["xl", "md", "sm", "xs"],
   },
-  { name: "label", type: "text", default: "Click me", slot: true },
+  { name: "label", type: "text", default: "Click me", label: "text" },
   { name: "iconLeft", type: "checkbox", default: false, label: "icon-left slot", showIf: (s) => !s.iconOnly },
   { name: "iconRight", type: "checkbox", default: false, label: "icon-right slot", showIf: (s) => !s.iconOnly },
   { name: "iconOnly", type: "checkbox", default: false, label: "icon-only" },
@@ -44,18 +44,22 @@ function buildButtonCode(s: Record<string, any>) {
   const attrs: string[] = [];
   if (s.variant !== "primary") attrs.push(`variant="${s.variant}"`);
   if (s.size !== "md") attrs.push(`size="${s.size}"`);
-  if (s.iconOnly) attrs.push(`:icon-only="true"`);
   if (s.disabled) attrs.push("disabled");
-  if (s.iconOnly) attrs.push(`aria-label="${s.label || "action"}"`);
-  const attrStr = attrs.length ? " " + attrs.join(" ") : "";
   const iconTag = `<Icon name="${s.iconName}" size="${iconPx(s.size)}" />`;
 
-  if (s.iconOnly) return `<Button${attrStr}>\n  ${iconTag}\n</Button>`;
+  if (s.iconOnly) {
+    attrs.push(`:icon-only="true"`);
+    attrs.push(`aria-label="${s.label || "action"}"`);
+    const attrStr = attrs.length ? " " + attrs.join(" ") : "";
+    return `<Button${attrStr}>\n  ${iconTag}\n</Button>`;
+  }
 
+  attrs.push(`text="${s.label || ""}"`);
+  const attrStr = attrs.length ? " " + attrs.join(" ") : "";
   const lines: string[] = [];
   if (s.iconLeft) lines.push(`  <template #icon-left>${iconTag}</template>`);
-  lines.push(`  ${s.label || ""}`);
   if (s.iconRight) lines.push(`  <template #icon-right>${iconTag}</template>`);
+  if (!lines.length) return `<Button${attrStr} />`;
   return `<Button${attrStr}>\n${lines.join("\n")}\n</Button>`;
 }
 
@@ -148,16 +152,16 @@ const TOKEN_GROUPS = [
       </p>
       <Sandbox component="Button" :controls="buttonControls">
         <template #preview="{ state }">
-          <Button :variant="(state.variant as Variant)" :size="(state.size as Size)" :icon-only="!!state.iconOnly"
-            :disabled="!!state.disabled" :aria-label="state.iconOnly ? (state.label as string) || 'action' : undefined">
-            <template v-if="state.iconLeft && !state.iconOnly" #icon-left>
+          <Button v-if="state.iconOnly" :variant="(state.variant as Variant)" :size="(state.size as Size)" icon-only
+            :disabled="!!state.disabled" :aria-label="(state.label as string) || 'action'">
+            <Icon :name="(state.iconName as any)" :size="iconPx(state.size as string)" />
+          </Button>
+          <Button v-else :variant="(state.variant as Variant)" :size="(state.size as Size)"
+            :disabled="!!state.disabled" :text="state.label as string">
+            <template v-if="state.iconLeft" #icon-left>
               <Icon :name="(state.iconName as any)" :size="iconPx(state.size as string)" />
             </template>
-            <template v-if="state.iconOnly">
-              <Icon :name="(state.iconName as any)" :size="iconPx(state.size as string)" />
-            </template>
-            <template v-else>{{ state.label }}</template>
-            <template v-if="state.iconRight && !state.iconOnly" #icon-right>
+            <template v-if="state.iconRight" #icon-right>
               <Icon :name="(state.iconName as any)" :size="iconPx(state.size as string)" />
             </template>
           </Button>
@@ -233,7 +237,9 @@ const TOKEN_GROUPS = [
       <p class="doc-body">
         Use <code class="doc-code">#icon-left</code>, <code class="doc-code">#icon-right</code>, or both slots.
         Icon-only
-        buttons should have an <code class="doc-code">aria-label</code>.
+        buttons should have an <code class="doc-code">aria-label</code>. Label text can be passed via the
+        default slot or the <code class="doc-code">text</code> prop — use <code class="doc-code">text</code>
+        when the label is a plain string (enables a self-closing tag).
       </p>
 
       <div class="icon-variant-group">
@@ -432,8 +438,8 @@ const TOKEN_GROUPS = [
         <div class="usage-card usage-card--full">
           <span class="usage-label">HERO / FULL-WIDTH CTA</span>
           <div class="usage-preview usage-preview--full">
-            <Button size="xl">Get started</Button>
-            <Button size="xl" variant="tertiary">Learn more</Button>
+            <Button size="xl" text="Get started" />
+            <Button size="xl" variant="tertiary" text="Learn more" />
           </div>
         </div>
 

@@ -11,6 +11,7 @@ const props = withDefaults(
     size?: ButtonSize;
     variant?: ButtonVariant;
     iconOnly?: boolean;
+    text?: string;
   }>(),
   {
     size: "md",
@@ -31,7 +32,7 @@ const classes = computed(() => [
     <span v-if="$slots['icon-left']" class="gs-btn-icon">
       <slot name="icon-left" />
     </span>
-    <slot />
+    <slot>{{ text }}</slot>
     <span v-if="$slots['icon-right']" class="gs-btn-icon">
       <slot name="icon-right" />
     </span>
