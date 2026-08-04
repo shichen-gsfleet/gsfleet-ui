@@ -39,7 +39,7 @@ const deliveryMethod = ref("standard");
     </div>
 
     <section class="doc-section">
-      <h3 class="doc-h3">Sandbox</h3>
+      <h2 class="doc-h2">Sandbox</h2>
       <Sandbox component="RadioButton" :controls="radioControls">
         <template #preview="{ state }">
           <RadioButton
@@ -56,7 +56,7 @@ const deliveryMethod = ref("standard");
     </section>
 
     <section class="doc-section">
-      <h3 class="doc-h3">States</h3>
+      <h2 class="doc-h2">States</h2>
       <div class="states-grid">
         <div v-for="s in RADIO_STATES" :key="s.name" class="state-item">
           <RadioButton :model-value="s.checked ? 'on' : ''" value="on" :disabled="s.disabled" />
@@ -67,7 +67,7 @@ const deliveryMethod = ref("standard");
     </section>
 
     <section class="doc-section">
-      <h3 class="doc-h3">Usage Examples</h3>
+      <h2 class="doc-h2">Usage Examples</h2>
       <div class="usage-grid">
         <div class="usage-card">
           <span class="usage-label">DELIVERY METHOD</span>
@@ -90,13 +90,6 @@ const deliveryMethod = ref("standard");
 </template>
 
 <style scoped lang="scss">
-.doc-h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: $gs-color-grey-100;
-  margin: 12px 0 0;
-}
-
 .states-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

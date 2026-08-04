@@ -47,7 +47,7 @@ const list = reactive({
     </div>
 
     <section class="doc-section">
-      <h3 class="doc-h3">Sandbox</h3>
+      <h2 class="doc-h2">Sandbox</h2>
       <Sandbox component="Checkbox" :controls="checkboxControls">
         <template #preview="{ state }">
           <Checkbox
@@ -64,7 +64,7 @@ const list = reactive({
     </section>
 
     <section class="doc-section">
-      <h3 class="doc-h3">States</h3>
+      <h2 class="doc-h2">States</h2>
       <div class="states-grid">
         <div v-for="s in CHECKBOX_STATES" :key="s.name" class="state-item">
           <Checkbox :model-value="s.checked" :indeterminate="s.indeterminate" :disabled="s.disabled" />
@@ -75,7 +75,7 @@ const list = reactive({
     </section>
 
     <section class="doc-section">
-      <h3 class="doc-h3">Usage Examples</h3>
+      <h2 class="doc-h2">Usage Examples</h2>
       <div class="usage-grid">
         <div class="usage-card">
           <span class="usage-label">REGION FILTER LIST</span>
@@ -98,13 +98,6 @@ const list = reactive({
 </template>
 
 <style scoped lang="scss">
-.doc-h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: $gs-color-grey-100;
-  margin: 12px 0 0;
-}
-
 .states-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

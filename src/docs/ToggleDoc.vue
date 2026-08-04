@@ -49,7 +49,7 @@ const settings = reactive({
     </div>
 
     <section class="doc-section">
-      <h3 class="doc-h3">Sandbox</h3>
+      <h2 class="doc-h2">Sandbox</h2>
       <Sandbox component="Toggle" :controls="toggleControls">
         <template #preview="{ state }">
           <Toggle
@@ -64,7 +64,7 @@ const settings = reactive({
     </section>
 
     <section class="doc-section">
-      <h3 class="doc-h3">Sizes & States</h3>
+      <h2 class="doc-h2">Sizes & States</h2>
       <div class="sizes-table">
         <div class="sizes-header">
           <div class="sizes-cell sizes-cell--label"></div>
@@ -83,7 +83,7 @@ const settings = reactive({
     </section>
 
     <section class="doc-section">
-      <h3 class="doc-h3">Usage Examples</h3>
+      <h2 class="doc-h2">Usage Examples</h2>
       <div class="usage-grid">
         <div class="usage-card usage-card--full">
           <span class="usage-label">NOTIFICATION SETTINGS</span>
@@ -108,13 +108,6 @@ const settings = reactive({
 </template>
 
 <style scoped lang="scss">
-.doc-h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: $gs-color-grey-100;
-  margin: 12px 0 0;
-}
-
 .sizes-table {
   border: 1px solid $gs-color-grey-20;
   border-radius: 8px;
