@@ -9,6 +9,7 @@ import ToggleDoc from "./docs/ToggleDoc.vue";
 import NotificationBubbleDoc from "./docs/NotificationBubbleDoc.vue";
 import BreadcrumbsDoc from "./docs/BreadcrumbsDoc.vue";
 import TooltipDoc from "./docs/TooltipDoc.vue";
+import TabsDoc from "./docs/TabsDoc.vue";
 import FormElementsDoc from "./docs/FormElementsDoc.vue";
 import TypographyDoc from "./docs/TypographyDoc.vue";
 
@@ -30,6 +31,7 @@ const routes = [
   },
   { path: "/breadcrumbs", name: "breadcrumbs", component: BreadcrumbsDoc, meta: { breadcrumb: "Breadcrumbs" } },
   { path: "/tooltip", name: "tooltip", component: TooltipDoc, meta: { breadcrumb: "Tooltip" } },
+  { path: "/tabs", name: "tabs", component: TabsDoc, meta: { breadcrumb: "Tabs" } },
   { path: "/form-elements", name: "form-elements", component: FormElementsDoc, meta: { breadcrumb: "Form Elements" } },
 ];
 

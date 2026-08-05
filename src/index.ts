@@ -21,6 +21,8 @@ export { useBreadcrumb } from "./components/useBreadcrumb";
 export type { BreadcrumbOverrideValue } from "./components/useBreadcrumb";
 export { default as Tooltip } from "./components/Tooltip.vue";
 export type { TooltipVariant, TooltipPosition } from "./components/Tooltip.vue";
+export { default as Tabs } from "./components/Tabs.vue";
+export type { TabItem, TabsVariant, TabsSize } from "./components/Tabs.vue";
 
 // CSS custom properties (design tokens)
 import "./styles/root-tokens.scss";

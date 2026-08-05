@@ -127,6 +127,9 @@ onUnmounted(() => {
           <RouterLink to="/tooltip" :class="['doc-sidebar__item']" active-class="active">
             Tooltip
           </RouterLink>
+          <RouterLink to="/tabs" :class="['doc-sidebar__item']" active-class="active">
+            Tabs
+          </RouterLink>
           <RouterLink to="/form-elements" :class="['doc-sidebar__item']" active-class="active">
             Form Elements
           </RouterLink>
