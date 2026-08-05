@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import NotificationBubble from "../components/NotificationBubble.vue";
+import Badge from "../components/Badge.vue";
 import Icon from "../components/Icon.vue";
 import Sandbox, { type SandboxControl } from "../components/Sandbox.vue";
-import type { NotificationBubbleVariant, NotificationBubbleSize } from "../components/NotificationBubble.vue";
+import type { BadgeVariant, BadgeSize } from "../components/Badge.vue";
 
 /* ── Sandbox config ────────────────────────────────────────── */
-const bubbleControls: SandboxControl[] = [
+const badgeControls: SandboxControl[] = [
   {
     name: "variant",
     type: "select",
@@ -22,32 +22,32 @@ const bubbleControls: SandboxControl[] = [
   { name: "dot", type: "checkbox", default: false },
 ];
 
-function buildBubbleCode(s: Record<string, any>) {
+function buildBadgeCode(s: Record<string, any>) {
   const attrs: string[] = [];
   if (s.variant !== "elevated") attrs.push(`variant="${s.variant}"`);
   if (s.size !== "md") attrs.push(`size="${s.size}"`);
   if (s.dot) attrs.push("dot");
   if (!s.dot && s.count) attrs.push(`:count="${s.count}"`);
   const attrStr = attrs.length ? " " + attrs.join(" ") : "";
-  return `<NotificationBubble${attrStr} />`;
+  return `<Badge${attrStr} />`;
 }
 
-const VARIANTS: { name: NotificationBubbleVariant; label: string; description: string }[] = [
+const VARIANTS: { name: BadgeVariant; label: string; description: string }[] = [
   { name: "elevated", label: "Elevated", description: "Light blue background. Use on white/light surfaces." },
   { name: "flat", label: "Flat", description: "Dark background. Use on dark or image surfaces." },
 ];
 
-const SIZES: { name: NotificationBubbleSize; description: string }[] = [
+const SIZES: { name: BadgeSize; description: string }[] = [
   { name: "md", description: "24px. Default. Standalone count indicators." },
   { name: "sm", description: "20px. Overlay badge on top of icons or avatars." },
 ];
 </script>
 
 <template>
-  <div class="doc-page bubble-doc">
+  <div class="doc-page badge-doc">
     <!-- ── Page header ─────────────────────────────────────────── -->
     <div class="doc-page-header">
-      <h1 class="doc-h1">Notification Bubble</h1>
+      <h1 class="doc-h1">Badge</h1>
       <p class="doc-lead">2 variants · 2 sizes · count or dot</p>
       <p class="doc-body">
         A compact count indicator that sits on top of icons, avatars, or navigation items to signal pending
@@ -61,16 +61,16 @@ const SIZES: { name: NotificationBubbleSize; description: string }[] = [
         <h2 class="doc-h2">Sandbox</h2>
       </div>
       <p class="doc-body">Tweak props live and copy the generated template.</p>
-      <Sandbox component="NotificationBubble" :controls="bubbleControls">
+      <Sandbox component="Badge" :controls="badgeControls">
         <template #preview="{ state }">
-          <NotificationBubble
-            :variant="(state.variant as NotificationBubbleVariant)"
-            :size="(state.size as NotificationBubbleSize)"
+          <Badge
+            :variant="(state.variant as BadgeVariant)"
+            :size="(state.size as BadgeSize)"
             :dot="!!state.dot"
             :count="state.dot ? undefined : Number(state.count) || 0"
           />
         </template>
-        <template #code="{ state }">{{ buildBubbleCode(state) }}</template>
+        <template #code="{ state }">{{ buildBadgeCode(state) }}</template>
       </Sandbox>
     </section>
 
@@ -83,7 +83,7 @@ const SIZES: { name: NotificationBubbleSize; description: string }[] = [
       <div class="variants-row">
         <div v-for="v in VARIANTS" :key="v.name" class="variant-item" :class="{ 'variant-item--dark': v.name === 'flat' }">
           <span class="variant-label">{{ v.label.toUpperCase() }}</span>
-          <NotificationBubble :variant="v.name" :count="4" />
+          <Badge :variant="v.name" :count="4" />
           <span class="variant-desc">{{ v.description }}</span>
         </div>
       </div>
@@ -94,11 +94,11 @@ const SIZES: { name: NotificationBubbleSize; description: string }[] = [
       <div class="group-header">
         <h2 class="doc-h2">Sizes</h2>
       </div>
-      <p class="doc-body">MD 24px standalone bubble · SM 20px overlay badge.</p>
+      <p class="doc-body">MD 24px standalone badge · SM 20px overlay badge.</p>
       <div class="sizes-row">
         <div v-for="s in SIZES" :key="s.name" class="size-item">
           <span class="size-label">{{ s.name.toUpperCase() }}</span>
-          <NotificationBubble :size="s.name" :count="s.name === 'md' ? 4 : 12" />
+          <Badge :size="s.name" :count="s.name === 'md' ? 4 : 12" />
           <span class="size-desc">{{ s.description }}</span>
         </div>
       </div>
@@ -115,19 +115,19 @@ const SIZES: { name: NotificationBubbleSize; description: string }[] = [
       </p>
       <div class="states-row">
         <div class="state-item">
-          <NotificationBubble :count="2" />
+          <Badge :count="2" />
           <span class="state-label">Single digit</span>
         </div>
         <div class="state-item">
-          <NotificationBubble :count="12" />
+          <Badge :count="12" />
           <span class="state-label">Multi digit</span>
         </div>
         <div class="state-item">
-          <NotificationBubble :count="128" />
+          <Badge :count="128" />
           <span class="state-label">Over max</span>
         </div>
         <div class="state-item">
-          <NotificationBubble dot />
+          <Badge dot />
           <span class="state-label">Dot</span>
         </div>
       </div>
@@ -140,7 +140,7 @@ const SIZES: { name: NotificationBubbleSize; description: string }[] = [
       </div>
       <p class="doc-body">
         Use <code class="doc-code">size="sm"</code> with <code class="doc-code">overlay</code> to position the
-        bubble on top of an icon or avatar. The parent element needs
+        badge on top of an icon or avatar. The parent element needs
         <code class="doc-code">position: relative</code>.
       </p>
 
@@ -150,7 +150,7 @@ const SIZES: { name: NotificationBubbleSize; description: string }[] = [
           <div class="usage-preview">
             <span class="usage-anchor">
               <Icon name="bell" size="20" aria-label="Notifications" />
-              <NotificationBubble variant="elevated" size="sm" overlay :count="4" />
+              <Badge variant="elevated" size="sm" overlay :count="4" />
             </span>
           </div>
         </div>
@@ -160,7 +160,7 @@ const SIZES: { name: NotificationBubbleSize; description: string }[] = [
           <div class="usage-preview">
             <span class="usage-anchor">
               <span class="usage-avatar">AS</span>
-              <NotificationBubble variant="flat" size="sm" overlay :count="7" />
+              <Badge variant="flat" size="sm" overlay :count="7" />
             </span>
           </div>
         </div>
@@ -170,7 +170,7 @@ const SIZES: { name: NotificationBubbleSize; description: string }[] = [
           <div class="usage-preview">
             <span class="usage-anchor">
               <Icon name="bell" size="20" aria-label="Notifications" />
-              <NotificationBubble variant="elevated" size="sm" overlay dot />
+              <Badge variant="elevated" size="sm" overlay dot />
             </span>
           </div>
         </div>

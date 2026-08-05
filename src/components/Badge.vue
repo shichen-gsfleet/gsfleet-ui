@@ -1,6 +1,6 @@
 <script lang="ts">
-export type NotificationBubbleVariant = "elevated" | "flat";
-export type NotificationBubbleSize = "md" | "sm";
+export type BadgeVariant = "elevated" | "flat";
+export type BadgeSize = "md" | "sm";
 </script>
 
 <script setup lang="ts">
@@ -8,8 +8,8 @@ import { computed } from "vue";
 
 const props = withDefaults(
   defineProps<{
-    variant?: NotificationBubbleVariant;
-    size?: NotificationBubbleSize;
+    variant?: BadgeVariant;
+    size?: BadgeSize;
     dot?: boolean;
     count?: number;
     max?: number;
@@ -30,24 +30,24 @@ const label = computed(() => {
 });
 
 const classes = computed(() => [
-  "gs-notification-bubble",
-  `gs-notification-bubble-${props.variant}`,
-  `gs-notification-bubble-${props.size}`,
-  { "gs-notification-bubble-dot": props.dot },
-  { "gs-notification-bubble-overlay": props.overlay },
+  "gs-badge",
+  `gs-badge-${props.variant}`,
+  `gs-badge-${props.size}`,
+  { "gs-badge-dot": props.dot },
+  { "gs-badge-overlay": props.overlay },
 ]);
 </script>
 
 <template>
   <span :class="classes" role="status">
-    <span v-if="!dot" class="gs-notification-bubble-label">
+    <span v-if="!dot" class="gs-badge-label">
       <slot>{{ label }}</slot>
     </span>
   </span>
 </template>
 
 <style scoped lang="scss">
-.gs-notification-bubble {
+.gs-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -64,18 +64,18 @@ const classes = computed(() => [
   box-sizing: border-box;
 
   // Variants
-  &.gs-notification-bubble-elevated {
+  &.gs-badge-elevated {
     background-color: $gs-color-blue-20;
     color: $gs-color-grey-90;
   }
 
-  &.gs-notification-bubble-flat {
+  &.gs-badge-flat {
     background-color: $gs-color-grey-100;
     color: $gs-color-light;
   }
 
   // Sizes
-  &.gs-notification-bubble-sm {
+  &.gs-badge-sm {
     min-width: 20px;
     height: 20px;
     padding: 0 4px;
@@ -85,7 +85,7 @@ const classes = computed(() => [
   }
 
   // Dot state
-  &.gs-notification-bubble-dot {
+  &.gs-badge-dot {
     min-width: 8px;
     width: 8px;
     height: 8px;
@@ -94,12 +94,12 @@ const classes = computed(() => [
   }
 
   // Overlay positioning, for placing on top of icons/avatars
-  &.gs-notification-bubble-overlay {
+  &.gs-badge-overlay {
     position: absolute;
     top: -8px;
     right: -10px;
 
-    &.gs-notification-bubble-dot {
+    &.gs-badge-dot {
       top: -2px;
       right: -2px;
     }

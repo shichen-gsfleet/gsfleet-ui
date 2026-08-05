@@ -6,7 +6,7 @@ import TagsDoc from "./docs/TagsDoc.vue";
 import CheckboxDoc from "./docs/CheckboxDoc.vue";
 import RadioButtonDoc from "./docs/RadioButtonDoc.vue";
 import ToggleDoc from "./docs/ToggleDoc.vue";
-import NotificationBubbleDoc from "./docs/NotificationBubbleDoc.vue";
+import BadgeDoc from "./docs/BadgeDoc.vue";
 import BreadcrumbsDoc from "./docs/BreadcrumbsDoc.vue";
 import TooltipDoc from "./docs/TooltipDoc.vue";
 import TabsDoc from "./docs/TabsDoc.vue";
@@ -25,10 +25,10 @@ const routes = [
   { path: "/radio-button", name: "radio-button", component: RadioButtonDoc, meta: { breadcrumb: "Radio Button" } },
   { path: "/toggle", name: "toggle", component: ToggleDoc, meta: { breadcrumb: "Toggle" } },
   {
-    path: "/notification-bubble",
-    name: "notification-bubble",
-    component: NotificationBubbleDoc,
-    meta: { breadcrumb: "Notification Bubble" },
+    path: "/badge",
+    name: "badge",
+    component: BadgeDoc,
+    meta: { breadcrumb: "Badge" },
   },
   { path: "/breadcrumbs", name: "breadcrumbs", component: BreadcrumbsDoc, meta: { breadcrumb: "Breadcrumbs" } },
   { path: "/tooltip", name: "tooltip", component: TooltipDoc, meta: { breadcrumb: "Tooltip" } },

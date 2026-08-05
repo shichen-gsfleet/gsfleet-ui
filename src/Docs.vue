@@ -118,8 +118,8 @@ onUnmounted(() => {
           <RouterLink to="/toggle" :class="['doc-sidebar__item']" active-class="active">
             Toggle
           </RouterLink>
-          <RouterLink to="/notification-bubble" :class="['doc-sidebar__item']" active-class="active">
-            Notification Bubble
+          <RouterLink to="/badge" :class="['doc-sidebar__item']" active-class="active">
+            Badge
           </RouterLink>
           <RouterLink to="/breadcrumbs" :class="['doc-sidebar__item']" active-class="active">
             Breadcrumbs
