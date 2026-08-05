@@ -12,7 +12,12 @@ const sandboxItems: TabItem[] = [
 ];
 
 const tabsControls: SandboxControl[] = [
-  { name: "variant", type: "segmented", default: "contained", options: ["contained", "borderless"] },
+  {
+    name: "variant",
+    type: "segmented",
+    default: "contained",
+    options: ["contained", "borderless"],
+  },
   { name: "fullWidth", type: "checkbox", default: false, label: "Full width" },
   { name: "lastDisabled", type: "checkbox", default: false, label: 'Disable "Team" tab' },
 ];
@@ -20,7 +25,9 @@ const tabsControls: SandboxControl[] = [
 const sandboxValue = ref("overview");
 
 function sandboxTabItems(lastDisabled: boolean): TabItem[] {
-  return sandboxItems.map((item) => (item.value === "team" ? { ...item, disabled: lastDisabled } : item));
+  return sandboxItems.map((item) =>
+    item.value === "team" ? { ...item, disabled: lastDisabled } : item,
+  );
 }
 
 function buildTabsCode(s: Record<string, any>) {
@@ -37,11 +44,15 @@ const VARIANTS: { name: TabsVariant; description: string }[] = [
   },
   {
     name: "borderless",
-    description: "No outer container — tabs sit directly on the surface. Use inside cards or toolbars.",
+    description:
+      "No outer container — tabs sit directly on the surface. Use inside cards or toolbars.",
   },
 ];
 
-const variantPreviewValue = ref<Record<TabsVariant, string>>({ contained: "overview", borderless: "overview" });
+const variantPreviewValue = ref<Record<TabsVariant, string>>({
+  contained: "overview",
+  borderless: "overview",
+});
 
 const statesValue = ref("overview");
 const statesItems = computed<TabItem[]>(() => [
@@ -58,8 +69,8 @@ const statesItems = computed<TabItem[]>(() => [
       <h1 class="doc-h1">Tabs</h1>
       <p class="doc-lead">2 variants</p>
       <p class="doc-body">
-        A set of mutually exclusive controls that switch between related views without leaving the page. Use it to
-        organize content into sections a user can move between on demand.
+        A set of mutually exclusive controls that switch between related views without leaving the
+        page. Use it to organize content into sections a user can move between on demand.
       </p>
     </div>
 
@@ -68,7 +79,9 @@ const statesItems = computed<TabItem[]>(() => [
       <div class="group-header">
         <h2 class="doc-h2">Sandbox</h2>
       </div>
-      <p class="doc-body">Click a tab to preview, tweak props live, then copy the generated template.</p>
+      <p class="doc-body">
+        Click a tab to preview, tweak props live, then copy the generated template.
+      </p>
       <Sandbox component="Tabs" :controls="tabsControls">
         <template #preview="{ state }">
           <Tabs
@@ -88,9 +101,10 @@ const statesItems = computed<TabItem[]>(() => [
         <h2 class="doc-h2">Anatomy</h2>
       </div>
       <p class="doc-body">
-        A <code class="doc-code">Tabs</code> renders one button per entry in <code class="doc-code">items</code>. The
-        <code class="doc-code">modelValue</code> prop holds the active tab's <code class="doc-code">value</code> —
-        pair it with <code class="doc-code">v-model</code> and switch your panel content on the same value.
+        A <code class="doc-code">Tabs</code> renders one button per entry in
+        <code class="doc-code">items</code>. The <code class="doc-code">modelValue</code> prop holds
+        the active tab's <code class="doc-code">value</code> — pair it with
+        <code class="doc-code">v-model</code> and switch your panel content on the same value.
       </p>
       <div class="anatomy-card">
         <Tabs v-model="variantPreviewValue.contained" :items="sandboxItems" />
@@ -102,11 +116,13 @@ const statesItems = computed<TabItem[]>(() => [
       <div class="group-header">
         <h2 class="doc-h2">Variants</h2>
       </div>
-      <p class="doc-body">Contained for a self-sufficient control, borderless when the surface already provides one.</p>
+      <p class="doc-body">
+        Contained for a self-sufficient control, borderless when the surface already provides one.
+      </p>
       <div class="variants-row">
         <div v-for="v in VARIANTS" :key="v.name" class="variant-item">
           <span class="variant-label">{{ v.name.toUpperCase() }}</span>
-          <div class="variant-preview" :class="{ 'variant-preview--inset': v.name === 'borderless' }">
+          <div class="variant-preview">
             <Tabs v-model="variantPreviewValue[v.name]" :items="sandboxItems" :variant="v.name" />
           </div>
           <span class="variant-desc">{{ v.description }}</span>
@@ -120,8 +136,8 @@ const statesItems = computed<TabItem[]>(() => [
         <h2 class="doc-h2">States</h2>
       </div>
       <p class="doc-body">
-        An individual tab can be disabled via <code class="doc-code">disabled</code> on its item. It's skipped by
-        both pointer and keyboard navigation.
+        An individual tab can be disabled via <code class="doc-code">disabled</code> on its item.
+        It's skipped by both pointer and keyboard navigation.
       </p>
       <div class="anatomy-card">
         <Tabs v-model="statesValue" :items="statesItems" />
@@ -137,15 +153,16 @@ const statesItems = computed<TabItem[]>(() => [
         <div class="guideline guideline--do">
           <p class="guideline__label guideline__label--do">When to use</p>
           <p class="doc-body">
-            Use tabs to switch between a small number of related views that share the same context — typically 2 to
-            6. Keep labels short and parallel in structure.
+            Use tabs to switch between a small number of related views that share the same context —
+            typically 2 to 6. Keep labels short and parallel in structure.
           </p>
         </div>
         <div class="guideline guideline--dont">
           <p class="guideline__label guideline__label--dont">When not to use</p>
           <p class="doc-body">
-            Don't use tabs for a sequential, multi-step flow — use a stepper instead. Don't hide primary or
-            time-sensitive actions inside a non-default tab, and avoid nesting one tab bar inside another.
+            Don't use tabs for a sequential, multi-step flow — use a stepper instead. Don't hide
+            primary or time-sensitive actions inside a non-default tab, and avoid nesting one tab
+            bar inside another.
           </p>
         </div>
       </div>
@@ -172,25 +189,39 @@ const statesItems = computed<TabItem[]>(() => [
           </div>
           <div>
             <strong class="interaction-card__title">Mouse</strong>
-            <p class="doc-body">Clicking an enabled tab activates it immediately; disabled tabs ignore clicks.</p>
+            <p class="doc-body">
+              Clicking an enabled tab activates it immediately; disabled tabs ignore clicks.
+            </p>
           </div>
         </div>
 
         <div class="interaction-card">
           <div class="interaction-card__icon">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <rect x="5" y="3" width="10" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
-              <path d="M8 7h4M8 10h4M8 13h2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+              <rect
+                x="5"
+                y="3"
+                width="10"
+                height="14"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M8 7h4M8 10h4M8 13h2"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linecap="round"
+              />
             </svg>
           </div>
           <div>
             <strong class="interaction-card__title">Keyboard</strong>
             <p class="doc-body">
-              <code class="doc-code">Tab</code> moves focus to the active tab. With focus inside the tab list,
-              <code class="doc-code">←</code>/<code class="doc-code">→</code> move to and activate the previous or
-              next enabled tab, wrapping at the ends, and <code class="doc-code">Home</code>/<code class="doc-code"
-                >End</code
-              >
+              <code class="doc-code">Tab</code> moves focus to the active tab. With focus inside the
+              tab list, <code class="doc-code">←</code>/<code class="doc-code">→</code> move to and
+              activate the previous or next enabled tab, wrapping at the ends, and
+              <code class="doc-code">Home</code>/<code class="doc-code">End</code>
               jump to the first or last enabled tab. Disabled tabs are skipped.
             </p>
           </div>
@@ -235,12 +266,6 @@ const statesItems = computed<TabItem[]>(() => [
   align-items: center;
   width: 100%;
   padding: 12px 0;
-
-  &--inset {
-    padding: 12px;
-    background: $gs-color-grey-10;
-    border-radius: 6px;
-  }
 }
 
 .variant-label {
