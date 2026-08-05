@@ -188,7 +188,10 @@ function toggleCode() {
                 v-for="o in c.options"
                 :key="optValue(o)"
                 type="button"
-                :class="['doc-sandbox-seg', { 'doc-sandbox-seg--active': state[c.name] === optValue(o) }]"
+                :class="[
+                  'doc-sandbox-seg',
+                  { 'doc-sandbox-seg--active': state[c.name] === optValue(o) },
+                ]"
                 @click="state[c.name] = optValue(o)"
               >
                 {{ optLabel(o) }}
@@ -215,9 +218,16 @@ function toggleCode() {
 
     <!-- Collapsible code panel -->
     <div :class="['doc-sandbox-code', { 'doc-sandbox-code--open': codeOpen }]">
-      <button class="doc-sandbox-code-header" type="button" :aria-expanded="codeOpen" @click="toggleCode">
+      <button
+        class="doc-sandbox-code-header"
+        type="button"
+        :aria-expanded="codeOpen"
+        @click="toggleCode"
+      >
         <span class="doc-sandbox-code-toggle">
-          <span :class="['doc-sandbox-caret', { 'doc-sandbox-caret--open': codeOpen }]" aria-hidden="true"
+          <span
+            :class="['doc-sandbox-caret', { 'doc-sandbox-caret--open': codeOpen }]"
+            aria-hidden="true"
             >›</span
           >
           <span>Template</span>
@@ -234,9 +244,11 @@ function toggleCode() {
         </span>
       </button>
       <div v-show="codeOpen" class="doc-sandbox-code-body">
-        <pre v-if="$slots.code" :ref="onCodeSlotMounted" class="doc-sandbox-code-block"><code>
-                <slot name="code" :state="state" :generated="generatedCode" />
-            </code></pre>
+        <pre
+          v-if="$slots.code"
+          :ref="onCodeSlotMounted"
+          class="doc-sandbox-code-block"
+        ><code><slot name="code" :state="state" :generated="generatedCode" /></code></pre>
         <pre v-else class="doc-sandbox-code-block"><code>{{ generatedCode }}</code></pre>
       </div>
     </div>
