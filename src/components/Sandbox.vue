@@ -151,44 +151,44 @@ function toggleCode() {
 </script>
 
 <template>
-  <div class="sbx">
-    <div class="sbx__main">
+  <div class="doc-sandbox">
+    <div class="doc-sandbox-main">
       <!-- Preview -->
-      <div class="sbx__preview">
+      <div class="doc-sandbox-preview">
         <slot name="preview" :state="state" />
       </div>
 
       <!-- Controls -->
-      <div class="sbx__controls">
-        <div class="sbx__controls-header">
+      <div class="doc-sandbox-controls">
+        <div class="doc-sandbox-controls-header">
           <span>Props</span>
-          <button class="sbx__reset" type="button" @click="reset">Reset</button>
+          <button class="doc-sandbox-reset" type="button" @click="reset">Reset</button>
         </div>
 
         <template v-for="c in controls" :key="c.name">
           <div
             v-if="isVisible(c)"
-            :class="['sbx__control', c.type === 'checkbox' && 'sbx__control--inline']"
+            :class="['doc-sandbox-control', c.type === 'checkbox' && 'doc-sandbox-control--inline']"
           >
             <!-- Label (skipped for checkboxes — they have inline label) -->
-            <label v-if="c.type !== 'checkbox'" class="sbx__label">
+            <label v-if="c.type !== 'checkbox'" class="doc-sandbox-label">
               {{ c.label ?? c.name }}
             </label>
 
             <!-- select -->
-            <select v-if="c.type === 'select'" v-model="state[c.name]" class="sbx__select">
+            <select v-if="c.type === 'select'" v-model="state[c.name]" class="doc-sandbox-select">
               <option v-for="o in c.options" :key="optValue(o)" :value="optValue(o)">
                 {{ optLabel(o) }}
               </option>
             </select>
 
             <!-- segmented -->
-            <div v-else-if="c.type === 'segmented'" class="sbx__segmented">
+            <div v-else-if="c.type === 'segmented'" class="doc-sandbox-segmented">
               <button
                 v-for="o in c.options"
                 :key="optValue(o)"
                 type="button"
-                :class="['sbx__seg', { 'sbx__seg--active': state[c.name] === optValue(o) }]"
+                :class="['doc-sandbox-seg', { 'doc-sandbox-seg--active': state[c.name] === optValue(o) }]"
                 @click="state[c.name] = optValue(o)"
               >
                 {{ optLabel(o) }}
@@ -200,11 +200,11 @@ function toggleCode() {
               v-else-if="c.type === 'text'"
               v-model="state[c.name]"
               type="text"
-              class="sbx__input"
+              class="doc-sandbox-input"
             />
 
             <!-- checkbox -->
-            <label v-else-if="c.type === 'checkbox'" class="sbx__check">
+            <label v-else-if="c.type === 'checkbox'" class="doc-sandbox-check">
               <input v-model="state[c.name]" type="checkbox" />
               <span>{{ c.label ?? c.name }}</span>
             </label>
@@ -214,16 +214,16 @@ function toggleCode() {
     </div>
 
     <!-- Collapsible code panel -->
-    <div :class="['sbx__code', { 'sbx__code--open': codeOpen }]">
-      <button class="sbx__code-header" type="button" :aria-expanded="codeOpen" @click="toggleCode">
-        <span class="sbx__code-toggle">
-          <span :class="['sbx__caret', { 'sbx__caret--open': codeOpen }]" aria-hidden="true"
+    <div :class="['doc-sandbox-code', { 'doc-sandbox-code--open': codeOpen }]">
+      <button class="doc-sandbox-code-header" type="button" :aria-expanded="codeOpen" @click="toggleCode">
+        <span class="doc-sandbox-code-toggle">
+          <span :class="['doc-sandbox-caret', { 'doc-sandbox-caret--open': codeOpen }]" aria-hidden="true"
             >›</span
           >
           <span>Template</span>
         </span>
         <span
-          class="sbx__copy"
+          class="doc-sandbox-copy"
           role="button"
           tabindex="0"
           @click.stop="copyCode"
@@ -233,25 +233,25 @@ function toggleCode() {
           {{ copied ? "Copied!" : "Copy" }}
         </span>
       </button>
-      <div v-show="codeOpen" class="sbx__code-body">
-        <pre v-if="$slots.code" :ref="onCodeSlotMounted" class="sbx__code-block"><code>
+      <div v-show="codeOpen" class="doc-sandbox-code-body">
+        <pre v-if="$slots.code" :ref="onCodeSlotMounted" class="doc-sandbox-code-block"><code>
                 <slot name="code" :state="state" :generated="generatedCode" />
             </code></pre>
-        <pre v-else class="sbx__code-block"><code>{{ generatedCode }}</code></pre>
+        <pre v-else class="doc-sandbox-code-block"><code>{{ generatedCode }}</code></pre>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
-.sbx {
+.doc-sandbox {
   border: 1px solid $gs-color-grey-20;
   border-radius: 8px;
   background: $gs-color-grey-00;
   overflow: hidden;
 }
 
-.sbx__main {
+.doc-sandbox-main {
   display: grid;
   grid-template-columns: 1fr 320px;
 
@@ -260,7 +260,7 @@ function toggleCode() {
   }
 }
 
-.sbx__preview {
+.doc-sandbox-preview {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -269,12 +269,12 @@ function toggleCode() {
   background: $gs-color-grey-00;
 }
 
-.sbx__body {
+.doc-sandbox-body {
   display: block;
 }
 
 /* ── Controls ─────────────────────────────────────────────── */
-.sbx__controls {
+.doc-sandbox-controls {
   padding: 16px 20px;
   background: $gs-color-grey-00;
   border-left: 1px solid $gs-color-grey-20;
@@ -285,7 +285,7 @@ function toggleCode() {
   }
 }
 
-.sbx__controls-header {
+.doc-sandbox-controls-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -297,7 +297,7 @@ function toggleCode() {
   margin-bottom: 14px;
 }
 
-.sbx__reset {
+.doc-sandbox-reset {
   font-size: 11px;
   text-transform: none;
   letter-spacing: 0;
@@ -315,7 +315,7 @@ function toggleCode() {
   }
 }
 
-.sbx__control {
+.doc-sandbox-control {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -328,15 +328,15 @@ function toggleCode() {
   }
 }
 
-.sbx__label {
+.doc-sandbox-label {
   font-size: 11px;
   font-weight: 600;
   color: $gs-color-grey-70;
   font-family: "SFMono-Regular", "Consolas", monospace;
 }
 
-.sbx__select,
-.sbx__input {
+.doc-sandbox-select,
+.doc-sandbox-input {
   height: 32px;
   padding: 0 10px;
   font-size: 13px;
@@ -353,7 +353,7 @@ function toggleCode() {
   }
 }
 
-.sbx__segmented {
+.doc-sandbox-segmented {
   display: inline-flex;
   border: 1px solid $gs-color-grey-20;
   border-radius: 4px;
@@ -361,7 +361,7 @@ function toggleCode() {
   width: fit-content;
 }
 
-.sbx__seg {
+.doc-sandbox-seg {
   background: $gs-color-grey-00;
   border: none;
   border-right: 1px solid $gs-color-grey-20;
@@ -389,7 +389,7 @@ function toggleCode() {
   }
 }
 
-.sbx__check {
+.doc-sandbox-check {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -404,7 +404,7 @@ function toggleCode() {
 }
 
 /* ── Code ─────────────────────────────────────────────────── */
-.sbx__code {
+.doc-sandbox-code {
   display: flex;
   flex-direction: column;
   background: $gs-color-grey-90;
@@ -412,7 +412,7 @@ function toggleCode() {
   border-top: 1px solid $gs-color-grey-20;
 }
 
-.sbx__code-header {
+.doc-sandbox-code-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -433,17 +433,17 @@ function toggleCode() {
   }
 }
 
-.sbx__code--open .sbx__code-header {
+.doc-sandbox-code--open .doc-sandbox-code-header {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.sbx__code-toggle {
+.doc-sandbox-code-toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.sbx__caret {
+.doc-sandbox-caret {
   display: inline-block;
   font-size: 14px;
   line-height: 1;
@@ -455,7 +455,7 @@ function toggleCode() {
   }
 }
 
-.sbx__copy {
+.doc-sandbox-copy {
   font-size: 11px;
   text-transform: none;
   letter-spacing: 0;
@@ -474,11 +474,11 @@ function toggleCode() {
   }
 }
 
-.sbx__code-body {
+.doc-sandbox-code-body {
   border-top: 0;
 }
 
-.sbx__code-block {
+.doc-sandbox-code-block {
   margin: 0;
   padding: 14px 16px;
   font-family: "SFMono-Regular", "Consolas", monospace;
