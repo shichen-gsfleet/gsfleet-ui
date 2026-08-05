@@ -136,6 +136,9 @@ onUnmounted(() => {
           <RouterLink to="/select" :class="['doc-sidebar__item']" active-class="active">
             Select
           </RouterLink>
+          <RouterLink to="/menu" :class="['doc-sidebar__item']" active-class="active">
+            Menu
+          </RouterLink>
         </div>
       </aside>
 

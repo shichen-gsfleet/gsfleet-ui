@@ -23,6 +23,8 @@ export { default as Tooltip } from "./components/Tooltip.vue";
 export type { TooltipVariant, TooltipPosition } from "./components/Tooltip.vue";
 export { default as Tabs } from "./components/Tabs.vue";
 export type { TabItem, TabsVariant } from "./components/Tabs.vue";
+export { default as Menu } from "./components/Menu.vue";
+export type { MenuAlign, MenuItemDef } from "./components/Menu.vue";
 
 // CSS custom properties (design tokens)
 import "./styles/root-tokens.scss";

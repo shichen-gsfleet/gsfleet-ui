@@ -12,6 +12,7 @@ import TooltipDoc from "./docs/TooltipDoc.vue";
 import TabsDoc from "./docs/TabsDoc.vue";
 import InputDoc from "./docs/InputDoc.vue";
 import SelectDoc from "./docs/SelectDoc.vue";
+import MenuDoc from "./docs/MenuDoc.vue";
 import TypographyDoc from "./docs/TypographyDoc.vue";
 
 const routes = [
@@ -35,6 +36,7 @@ const routes = [
   { path: "/tabs", name: "tabs", component: TabsDoc, meta: { breadcrumb: "Tabs" } },
   { path: "/input", name: "input", component: InputDoc, meta: { breadcrumb: "Input" } },
   { path: "/select", name: "select", component: SelectDoc, meta: { breadcrumb: "Select" } },
+  { path: "/menu", name: "menu", component: MenuDoc, meta: { breadcrumb: "Menu" } },
 ];
 
 export default createRouter({
