@@ -130,8 +130,11 @@ onUnmounted(() => {
           <RouterLink to="/tabs" :class="['doc-sidebar__item']" active-class="active">
             Tabs
           </RouterLink>
-          <RouterLink to="/form-elements" :class="['doc-sidebar__item']" active-class="active">
-            Form Elements
+          <RouterLink to="/input" :class="['doc-sidebar__item']" active-class="active">
+            Input
+          </RouterLink>
+          <RouterLink to="/select" :class="['doc-sidebar__item']" active-class="active">
+            Select
           </RouterLink>
         </div>
       </aside>

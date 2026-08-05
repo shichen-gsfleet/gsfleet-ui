@@ -10,7 +10,8 @@ import NotificationBubbleDoc from "./docs/NotificationBubbleDoc.vue";
 import BreadcrumbsDoc from "./docs/BreadcrumbsDoc.vue";
 import TooltipDoc from "./docs/TooltipDoc.vue";
 import TabsDoc from "./docs/TabsDoc.vue";
-import FormElementsDoc from "./docs/FormElementsDoc.vue";
+import InputDoc from "./docs/InputDoc.vue";
+import SelectDoc from "./docs/SelectDoc.vue";
 import TypographyDoc from "./docs/TypographyDoc.vue";
 
 const routes = [
@@ -32,7 +33,8 @@ const routes = [
   { path: "/breadcrumbs", name: "breadcrumbs", component: BreadcrumbsDoc, meta: { breadcrumb: "Breadcrumbs" } },
   { path: "/tooltip", name: "tooltip", component: TooltipDoc, meta: { breadcrumb: "Tooltip" } },
   { path: "/tabs", name: "tabs", component: TabsDoc, meta: { breadcrumb: "Tabs" } },
-  { path: "/form-elements", name: "form-elements", component: FormElementsDoc, meta: { breadcrumb: "Form Elements" } },
+  { path: "/input", name: "input", component: InputDoc, meta: { breadcrumb: "Input" } },
+  { path: "/select", name: "select", component: SelectDoc, meta: { breadcrumb: "Select" } },
 ];
 
 export default createRouter({
