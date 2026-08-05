@@ -17,14 +17,15 @@ export type TagType =
 
 <script setup lang="ts">
 import { computed, useSlots } from "vue";
-import Icon from "./Icon.vue";
+import Icon, { type IconName } from "./Icon.vue";
 
 const props = withDefaults(
   defineProps<{
     type?: TagType;
     size?: TagSize;
     dismissible?: boolean;
-    cardTitle?: string;
+    title?: string;
+    icon?: IconName;
   }>(),
   {
     type: "neutral",
@@ -38,7 +39,7 @@ const emit = defineEmits<{
 
 const slots = useSlots();
 
-const hasIcon = computed(() => !!slots.icon);
+const hasIcon = computed(() => !!slots.icon || !!props.icon);
 const hasLabel = computed(() => !!slots.default);
 const isIconOnly = computed(() => hasIcon.value && !hasLabel.value && !props.dismissible);
 
@@ -55,25 +56,33 @@ const classes = computed(() => [
 <template>
   <div :class="classes">
     <span v-if="hasIcon" class="gs-tag-icon" aria-hidden="true">
-      <slot name="icon" />
+      <slot name="icon">
+        <Icon v-if="icon" :name="icon" />
+      </slot>
     </span>
 
     <template v-if="size === 'md'">
       <div class="gs-tag-card-body">
-        <span class="gs-tag-card-title">{{ cardTitle }}</span>
+        <span class="gs-tag-card-title">{{ title }}</span>
         <span class="gs-tag-card-sub">
           <slot />
         </span>
       </div>
+
+      <button v-if="dismissible" type="button" class="gs-tag-close" aria-label="Remove" @click.stop="emit('dismiss')">
+        <Icon name="close" size="8" aria-hidden="true" />
+      </button>
     </template>
 
-    <span v-else-if="hasLabel" class="gs-tag-label">
-      <slot />
-    </span>
+    <template v-else>
+      <span v-if="hasLabel" class="gs-tag-label">
+        <slot />
+      </span>
 
-    <button v-if="dismissible" type="button" class="gs-tag-close" aria-label="Remove" @click.stop="emit('dismiss')">
-      <Icon name="close" size="8" aria-hidden="true" />
-    </button>
+      <button v-if="dismissible" type="button" class="gs-tag-close" aria-label="Remove" @click.stop="emit('dismiss')">
+        <Icon name="close" size="8" aria-hidden="true" />
+      </button>
+    </template>
   </div>
 </template>
 
@@ -113,10 +122,14 @@ const classes = computed(() => [
     height: 56px;
     min-width: 198px;
     padding: 10px 12px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 11px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
     white-space: nowrap;
+
+    .gs-tag-card-body {
+      flex: 1;
+    }
   }
 
   .gs-tag-card-body {
@@ -142,7 +155,7 @@ const classes = computed(() => [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    flex: 0 0 16px;
     width: 16px;
     height: 16px;
   }

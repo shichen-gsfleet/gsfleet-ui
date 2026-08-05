@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import Tag from "../components/Tag.vue";
-import Icon from "../components/Icon.vue";
 import Sandbox, { type SandboxControl } from "../components/Sandbox.vue";
 import { ref } from "vue";
 import type { TagType, TagSize } from "../components/Tag.vue";
+import { allIconNames, type IconName } from "../components/icons";
 
 /* ── Sandbox config ────────────────────────────────────────── */
 const tagControls: SandboxControl[] = [
@@ -33,7 +33,18 @@ const tagControls: SandboxControl[] = [
     options: ["sm", "md"],
   },
   { name: "label", type: "text", default: "Label", slot: true },
-  { name: "icon", type: "checkbox", default: false, label: "icon slot" },
+  {
+    name: "title",
+    type: "text",
+    default: "Title",
+    showIf: (s) => s.size === "md",
+  },
+  {
+    name: "icon",
+    type: "select",
+    default: "none",
+    options: [{ value: "none", label: "Select icon" }, ...allIconNames],
+  },
   { name: "dismissible", type: "checkbox", default: false },
 ];
 
@@ -41,33 +52,71 @@ function buildTagCode(s: Record<string, any>) {
   const attrs: string[] = [];
   if (s.type !== "neutral") attrs.push(`type="${s.type}"`);
   if (s.size !== "sm") attrs.push(`size="${s.size}"`);
+  if (s.size === "md" && s.title) attrs.push(`title="${s.title}"`);
+  if (s.icon !== "none") attrs.push(`icon="${s.icon}"`);
   if (s.dismissible) attrs.push("dismissible");
   const attrStr = attrs.length ? " " + attrs.join(" ") : "";
 
-  const lines: string[] = [];
-  if (s.icon) lines.push(`  <template #icon><Icon name="success" /></template>`);
-  lines.push(`  ${s.label || ""}`);
-  return `<Tag${attrStr}>\n${lines.join("\n")}\n</Tag>`;
+  return `<Tag${attrStr}>\n  ${s.label || ""}\n</Tag>`;
 }
 
 const TYPES: { name: TagType; label: string; description: string }[] = [
-  { name: "neutral", label: "Neutral", description: "Default state. Informational, no semantic weight." },
-  { name: "neutral-outline", label: "Neutral Outline", description: "Bordered variant. Subtle separation on white backgrounds." },
-  { name: "neutral-inverted", label: "Neutral Inverted", description: "Dark background. Use on light surfaces for contrast." },
+  {
+    name: "neutral",
+    label: "Neutral",
+    description: "Default state. Informational, no semantic weight.",
+  },
+  {
+    name: "neutral-outline",
+    label: "Neutral Outline",
+    description: "Bordered variant. Subtle separation on white backgrounds.",
+  },
+  {
+    name: "neutral-inverted",
+    label: "Neutral Inverted",
+    description: "Dark background. Use on light surfaces for contrast.",
+  },
   { name: "success", label: "Success", description: "Active, online, healthy. Positive status." },
-  { name: "success-strong", label: "Success Strong", description: "Critical positive status. High contrast success." },
-  { name: "informational", label: "Informational", description: "Sync in progress, pending review." },
-  { name: "informational-strong", label: "Informational Strong", description: "High-contrast informational. Prominent sync or active state." },
-  { name: "informational-inverted", label: "Informational Inverted", description: "Dark informational. Use on light surfaces for strong contrast." },
+  {
+    name: "success-strong",
+    label: "Success Strong",
+    description: "Critical positive status. High contrast success.",
+  },
+  {
+    name: "informational",
+    label: "Informational",
+    description: "Sync in progress, pending review.",
+  },
+  {
+    name: "informational-strong",
+    label: "Informational Strong",
+    description: "High-contrast informational. Prominent sync or active state.",
+  },
+  {
+    name: "informational-inverted",
+    label: "Informational Inverted",
+    description: "Dark informational. Use on light surfaces for strong contrast.",
+  },
   { name: "danger", label: "Danger", description: "Error, offline, critical fault." },
-  { name: "warning", label: "Warning", description: "Degraded, partially unavailable, recoverable warning." },
-  { name: "moderate", label: "Moderate", description: "Idle, parked, moderate risk. Mid-range caution." },
+  {
+    name: "warning",
+    label: "Warning",
+    description: "Degraded, partially unavailable, recoverable warning.",
+  },
+  {
+    name: "moderate",
+    label: "Moderate",
+    description: "Idle, parked, moderate risk. Mid-range caution.",
+  },
   { name: "highlight", label: "Highlight", description: "Selected, featured, newly added." },
 ];
 
 const SIZES: { name: TagSize; description: string }[] = [
   { name: "sm", description: "24px. Default. Inline status labels, filters, table cells." },
-  { name: "md", description: "56px card tag. Title + subtitle, used for prominent metadata cards." },
+  {
+    name: "md",
+    description: "56px card tag. Title + subtitle, used for prominent metadata cards.",
+  },
 ];
 
 /* Dismissible demo */
@@ -87,9 +136,9 @@ function resetFilters() {
       <h1 class="doc-h1">Tag</h1>
       <p class="doc-lead">12 types · 2 sizes · icon support · dismissible</p>
       <p class="doc-body">
-        Tags communicate status, category, or metadata at a glance. Use them on vehicle lists, driver cards, and
-        filter bars. Tags are non-interactive by default — add <code class="doc-code">dismissible</code> only when
-        the user can remove them.
+        Tags communicate status, category, or metadata at a glance. Use them on vehicle lists,
+        driver cards, and filter bars. Tags are non-interactive by default — add
+        <code class="doc-code">dismissible</code> only when the user can remove them.
       </p>
     </div>
 
@@ -101,10 +150,13 @@ function resetFilters() {
       <p class="doc-body">Tweak props live and copy the generated template.</p>
       <Sandbox component="Tag" :controls="tagControls">
         <template #preview="{ state }">
-          <Tag :type="(state.type as TagType)" :size="(state.size as TagSize)" :dismissible="!!state.dismissible">
-            <template v-if="state.icon" #icon>
-              <Icon name="success" />
-            </template>
+          <Tag
+            :type="state.type as TagType"
+            :size="state.size as TagSize"
+            :title="state.size === 'md' ? (state.title as string) : undefined"
+            :icon="state.icon !== 'none' ? (state.icon as IconName) : undefined"
+            :dismissible="!!state.dismissible"
+          >
             {{ state.label }}
           </Tag>
         </template>
@@ -117,7 +169,9 @@ function resetFilters() {
       <div class="group-header">
         <h2 class="doc-h2">Types</h2>
       </div>
-      <p class="doc-body">All 12 semantic types, with and without an icon, and as a dismissible tag.</p>
+      <p class="doc-body">
+        All 12 semantic types, with and without an icon, and as a dismissible tag.
+      </p>
       <div class="types-table">
         <div class="types-header">
           <div class="types-cell types-cell--label"></div>
@@ -134,12 +188,7 @@ function resetFilters() {
             <Tag :type="t.name">{{ t.label }}</Tag>
           </div>
           <div class="types-cell">
-            <Tag :type="t.name">
-              <template #icon>
-                <Icon name="success" />
-              </template>
-              {{ t.label }}
-            </Tag>
+            <Tag :type="t.name" icon="success">{{ t.label }}</Tag>
           </div>
           <div class="types-cell">
             <Tag :type="t.name" dismissible>{{ t.label }}</Tag>
@@ -159,7 +208,7 @@ function resetFilters() {
         <div v-for="s in SIZES" :key="s.name" class="size-item">
           <span class="size-label">{{ s.name.toUpperCase() }}</span>
           <Tag v-if="s.name === 'sm'" type="success">Active</Tag>
-          <Tag v-else type="informational" size="md" card-title="Fleet status">Sync in progress</Tag>
+          <Tag v-else type="informational" size="md" title="Fleet status">Sync in progress</Tag>
           <span class="size-desc">{{ s.description }}</span>
         </div>
       </div>
@@ -171,69 +220,28 @@ function resetFilters() {
         <h2 class="doc-h2">Icon Variants</h2>
       </div>
       <p class="doc-body">
-        Pass any icon into the <code class="doc-code">#icon</code> slot. When only an icon is provided (no label,
-        not dismissible), padding collapses to a square.
+        Pass an icon name via the <code class="doc-code">icon</code> prop. When only an icon is
+        provided (no label, not dismissible), padding collapses to a square.
       </p>
 
       <div class="icon-variant-group">
         <span class="icon-group-label">ICON + LABEL</span>
         <div class="icon-group-row">
-          <Tag type="success">
-            <template #icon>
-              <Icon name="driving" />
-            </template>
-            Driving
-          </Tag>
-          <Tag type="neutral">
-            <template #icon>
-              <Icon name="rest" />
-            </template>
-            Resting
-          </Tag>
-          <Tag type="neutral-outline">
-            <template #icon>
-              <Icon name="unknown" />
-            </template>
-            Unknown
-          </Tag>
-          <Tag type="danger">
-            <template #icon>
-              <Icon name="warning" />
-            </template>
-            Fault
-          </Tag>
-          <Tag type="informational">
-            <template #icon>
-              <Icon name="time" />
-            </template>
-            Idling
-          </Tag>
+          <Tag type="success" icon="driving">Driving</Tag>
+          <Tag type="neutral" icon="rest">Resting</Tag>
+          <Tag type="neutral-outline" icon="unknown">Unknown</Tag>
+          <Tag type="danger" icon="warning">Fault</Tag>
+          <Tag type="informational" icon="time">Idling</Tag>
         </div>
       </div>
 
       <div class="icon-variant-group">
         <span class="icon-group-label">ICON ONLY</span>
         <div class="icon-group-row">
-          <Tag type="success" aria-label="Success">
-            <template #icon>
-              <Icon name="check" />
-            </template>
-          </Tag>
-          <Tag type="danger" aria-label="Fault">
-            <template #icon>
-              <Icon name="error" />
-            </template>
-          </Tag>
-          <Tag type="warning" aria-label="Warning">
-            <template #icon>
-              <Icon name="warning" />
-            </template>
-          </Tag>
-          <Tag type="neutral-outline" aria-label="Filter">
-            <template #icon>
-              <Icon name="filter" />
-            </template>
-          </Tag>
+          <Tag type="success" icon="check" aria-label="Success" />
+          <Tag type="danger" icon="error" aria-label="Fault" />
+          <Tag type="warning" icon="warning" aria-label="Warning" />
+          <Tag type="neutral-outline" icon="filter" aria-label="Filter" />
         </div>
       </div>
     </section>
@@ -249,7 +257,13 @@ function resetFilters() {
       </p>
       <div class="dismissible-demo">
         <template v-if="activeFilters.length">
-          <Tag v-for="f in activeFilters" :key="f" type="informational" dismissible @dismiss="removeFilter(f)">
+          <Tag
+            v-for="f in activeFilters"
+            :key="f"
+            type="informational"
+            dismissible
+            @dismiss="removeFilter(f)"
+          >
             {{ f }}
           </Tag>
         </template>
@@ -268,18 +282,8 @@ function resetFilters() {
         <div class="usage-card">
           <span class="usage-label">VEHICLE LIST ROW</span>
           <div class="usage-preview">
-            <Tag type="success">
-              <template #icon>
-                <Icon name="driving" />
-              </template>
-              Driving
-            </Tag>
-            <Tag type="neutral-outline">
-              <template #icon>
-                <Icon name="parked" />
-              </template>
-              Parked
-            </Tag>
+            <Tag type="success" icon="driving">Driving</Tag>
+            <Tag type="neutral-outline" icon="parked">Parked</Tag>
           </div>
         </div>
 
@@ -294,18 +298,8 @@ function resetFilters() {
         <div class="usage-card">
           <span class="usage-label">FAULT / STATUS ALERTS</span>
           <div class="usage-preview">
-            <Tag type="danger">
-              <template #icon>
-                <Icon name="error" />
-              </template>
-              Critical fault
-            </Tag>
-            <Tag type="warning">
-              <template #icon>
-                <Icon name="warning" />
-              </template>
-              Degraded
-            </Tag>
+            <Tag type="danger" icon="error">Critical fault</Tag>
+            <Tag type="warning" icon="warning">Degraded</Tag>
             <Tag type="moderate">Idle</Tag>
           </div>
         </div>
@@ -313,9 +307,9 @@ function resetFilters() {
         <div class="usage-card usage-card--full">
           <span class="usage-label">DRIVER CARD METADATA</span>
           <div class="usage-preview">
-            <Tag size="md" type="success" card-title="Status">On duty</Tag>
-            <Tag size="md" type="informational" card-title="Assigned vehicle">HGV-1042</Tag>
-            <Tag size="md" type="highlight" card-title="Certification">Newly added</Tag>
+            <Tag size="md" type="success" title="Status">On duty</Tag>
+            <Tag size="md" type="informational" title="Assigned vehicle">HGV-1042</Tag>
+            <Tag size="md" type="highlight" title="Certification">Newly added</Tag>
           </div>
         </div>
       </div>
