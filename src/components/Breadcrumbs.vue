@@ -165,7 +165,7 @@ function onClick(item: BreadcrumbItem, index: number, event: MouseEvent) {
   text-decoration: none;
   padding: 2px 0;
   border-radius: 2px;
-  transition: color 0.1s ease;
+  transition: all 0.2s;
 
   &:hover {
     color: $gs-color-grey-90;

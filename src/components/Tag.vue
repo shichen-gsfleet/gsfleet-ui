@@ -98,7 +98,7 @@ const classes = computed(() => [
   white-space: nowrap;
   border-radius: 4px;
   border: 1px solid transparent;
-  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  transition: all 0.2s;
 
   // Sizes
   &.gs-tag-sm {
@@ -174,7 +174,7 @@ const classes = computed(() => [
     cursor: pointer;
     color: inherit;
     opacity: 0.65;
-    transition: opacity 0.12s ease;
+    transition: all 0.2s;
 
     &:hover {
       opacity: 1;

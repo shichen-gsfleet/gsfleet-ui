@@ -173,7 +173,7 @@ onUnmounted(() => document.removeEventListener("click", onDocumentClick));
   color: $gs-color-grey-90;
   cursor: pointer;
   user-select: none;
-  transition: background-color 0.08s ease;
+  transition: all 0.2s;
 
   &:hover:not(.gs-menu-item-disabled) {
     background-color: $gs-color-grey-10;

@@ -130,7 +130,7 @@ const wrapperClasses = computed(() => [
   outline: none;
   appearance: none;
   cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  transition: all 0.2s;
 
   &:hover:not(:disabled) {
     background-color: $gs-color-grey-10;

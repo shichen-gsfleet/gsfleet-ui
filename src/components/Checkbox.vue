@@ -87,7 +87,7 @@ const boxClasses = computed(() => [
   border: 1px solid $gs-color-grey-60;
   background-color: $gs-color-light;
   color: $gs-color-light;
-  transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  transition: all 0.2s;
 
   .gs-checkbox:hover & {
     border-color: $gs-color-grey-70;

@@ -55,7 +55,7 @@ const classes = computed(() => [
   cursor: pointer;
   white-space: nowrap;
   outline: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: all 0.2s;
 
   &:disabled {
     cursor: not-allowed;

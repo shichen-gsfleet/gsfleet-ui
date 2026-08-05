@@ -140,9 +140,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
   color: $gs-color-grey-70;
   cursor: pointer;
   white-space: nowrap;
-  transition:
-    background-color 120ms ease,
-    color 120ms ease;
+  transition: all 0.2s;
 
   .gs-tabs-borderless & {
     height: 40px;

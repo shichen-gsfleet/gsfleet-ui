@@ -126,7 +126,7 @@ const wrapperClasses = computed(() => [
   border: 1px solid $gs-color-grey-30;
   border-radius: 4px;
   outline: none;
-  transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  transition: all 0.2s;
 
   &::placeholder {
     color: $gs-color-grey-70;

@@ -75,7 +75,7 @@ const classes = computed(() => [
   position: absolute;
   border-radius: 10px;
   background-color: $gs-color-grey-30;
-  transition: background-color 0.15s ease;
+  transition: all 0.2s;
 
   .gs-toggle-sm & {
     top: 3px;
@@ -103,7 +103,7 @@ const classes = computed(() => [
   border-radius: 50%;
   background-color: $gs-color-light;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: all 0.2s;
   transform: translateX(0);
 
   .gs-toggle-sm & {

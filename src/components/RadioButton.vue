@@ -76,7 +76,7 @@ const boxClasses = computed(() => ["gs-radio-box", { "gs-radio-checked": isCheck
   border-radius: 50%;
   border: 1px solid $gs-color-grey-60;
   background-color: $gs-color-light;
-  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  transition: all 0.2s;
 
   &::after {
     content: "";
@@ -88,7 +88,7 @@ const boxClasses = computed(() => ["gs-radio-box", { "gs-radio-checked": isCheck
     border-radius: 50%;
     background-color: $gs-color-purple-100;
     opacity: 0;
-    transition: opacity 0.12s ease, background-color 0.12s ease;
+    transition: all 0.2s;
   }
 
   .gs-radio:hover & {

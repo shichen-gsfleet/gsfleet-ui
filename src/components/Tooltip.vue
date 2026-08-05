@@ -48,10 +48,7 @@ const props = withDefaults(
   z-index: 200;
   opacity: 0;
   visibility: hidden;
-  transition:
-    opacity 140ms ease-out,
-    visibility 140ms ease-out,
-    transform 140ms ease-out;
+  transition: all 0.2s;
 
   &.gs-tooltip-dark {
     background-color: $gs-color-grey-100;
